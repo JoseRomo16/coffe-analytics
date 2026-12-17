@@ -138,7 +138,7 @@ Todas se **estandarizan** (z-score) antes de ajustar, porque K-means mide distan
 
 *Lectura: ninguna métrica señala un k claro. La silueta es prácticamente igual en k = 2, 3 y 4 (0,178 a 0,180) y sube a 0,195 en k = 5; Davies-Bouldin mejora siempre al aumentar k; Calinski-Harabasz es máximo en k = 3 (8,14). Desde k = 4 aparecen clusters de un solo país.*
 
-![Figura 1. Elección del número de clusters: inercia (codo) y silueta promedio para k = 2 a 6.](../fase3_segmentacion/outputs/graficos/g3_seleccion_k.png)
+![Figura 1. Elección del número de clusters: inercia (codo), silueta promedio y Davies-Bouldin para k = 2 a 6.](../fase3_segmentacion/outputs/graficos/g3_seleccion_k.png)
 
 **Criterio y decisión.** Se aplicó una regla fijada antes de mirar los resultados: (1) se descartan los k con algún cluster de menos de 3 países; (2) entre los restantes se toma la mayor silueta, y si hay varias a menos de 0,01 de la mejor, desempata el menor Davies-Bouldin. Resultó **k = 3**. La elección prioriza que los segmentos sean **utilizables y explicables** (tamaño mínimo y lectura de negocio) por sobre un óptimo estadístico, que no existe: k = 5 tiene la mejor silueta pero deja dos clusters con un solo país. k = 3 es además el de mayor estabilidad por remuestreo (0,599).
 
@@ -313,13 +313,13 @@ Ver 3.3 y 4.3.
 *Lectura: tras ajustar por 7 pruebas, difieren de forma significativa la producción, el crecimiento, la proporción exportada y el consumo interno, con efectos grandes. **No** difieren de forma significativa el rendimiento, la variabilidad ni la proporción de arábica (p ajustado ≥ 0,18).*
 
 ### G. Especificación de gráficos clave
-Todos en `fase3_segmentacion/outputs/graficos/`, con colores de una paleta validada para daltonismo (azul, naranja y aqua), marcador distinto por segmento y etiquetas visibles.
+Todos en `fase3_segmentacion/outputs/graficos/`, con colores de una paleta validada para daltonismo (azul, naranja y teal), marcador distinto por segmento y etiquetas visibles.
 
 | Archivo | Qué muestra |
 |---|---|
 | `g1_mapa_clusters.png` (Figura 2) | Proyección PCA en 2 componentes (explican 29,5 % y 25,4 % de la varianza); países foco etiquetados |
 | `g2_perfil_clusters.png` (Figura 3) | Medianas por segmento en unidades originales; color = distancia del centroide a la media, en desviaciones estándar |
-| `g3_seleccion_k.png` (Figura 1) | Inercia y silueta para k = 2 a 6, con la línea de 0,25 |
+| `g3_seleccion_k.png` (Figura 1) | Inercia, silueta (con la línea de 0,25) y Davies-Bouldin para k = 2 a 6 |
 | `g4_estabilidad_paises.png` (Figura 4) | Estabilidad por país en los remuestreos |
 
 ![Figura 4. Estabilidad por país: fracción de remuestreos en que el país queda con sus compañeros de segmento.](../fase3_segmentacion/outputs/graficos/g4_estabilidad_paises.png)

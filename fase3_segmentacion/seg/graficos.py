@@ -1,5 +1,6 @@
-"""Cuatro gráficos PNG. Colores categóricos de la paleta validada (azul, naranja, aqua), con marcador distinto por
-cluster y etiquetas visibles, porque naranja y aqua quedan bajo 3:1 de contraste sobre fondo blanco."""
+"""Cuatro gráficos PNG. Estilo editorial: sin marco, sin ejes superior/derecho, cuadrícula tenue y etiquetas directas.
+Colores categóricos (azul, naranja, teal), con marcador distinto por cluster, porque naranja y teal quedan bajo 3:1
+de contraste sobre fondo blanco. Los títulos-conclusión van en el documento, encima de cada figura."""
 from pathlib import Path
 
 import matplotlib
@@ -11,9 +12,9 @@ from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
 from . import config as C  # noqa: E402
 
-COLORES = ["#257de0", "#f47230", "#00b894"]     # slots 1-3 de la paleta, validados con todos los pares
+COLORES = ["#1A73E8", "#F26E22", "#00A88F"]     # azul, naranja, teal (la paleta suma ámbar #F4B400 para un 4.º grupo)
 MARCADORES = ["o", "s", "^"]
-TEXTO, TEXTO_2, REJILLA = "#191919", "#666666", "#e6e6e6"
+TEXTO, TEXTO_2, REJILLA = "#1F2937", "#6B7280", "#E5E7EB"
 ETIQUETAS_VAR = {
     "produccion_media_5a_t": "Producción (t)", "rendimiento_medio_5a_t_ha": "Rendimiento (t/ha)",
     "crecimiento_anual_compuesto_10a": "Crecimiento anual\n(10 años)", "coef_variacion_produccion_10a": "Variabilidad\n(coef. variación)",
@@ -61,7 +62,6 @@ def mapa_clusters(tabla, varianza, ruta: Path):
         ax.annotate(f["iso3"], (f["pc1"], f["pc2"]), xytext=(6, 6), textcoords="offset points", fontsize=9, color=TEXTO)
     ax.set_xlabel(f"Componente 1 ({varianza[0]:.0%} de la varianza)", color=TEXTO)
     ax.set_ylabel(f"Componente 2 ({varianza[1]:.0%} de la varianza)", color=TEXTO)
-    ax.set_title("Segmentación de países productores de café (K-means)", loc="left", color=TEXTO, fontsize=13)
     ax.legend(frameon=False, fontsize=9, loc="best", labelcolor=TEXTO)
     fig.text(0.01, -0.02, "Proyección PCA de 7 variables estandarizadas. En negrita: países foco. "
              "Datos: FAOSTAT y USDA, ventana de 5 años.", fontsize=8, color=TEXTO_2)
@@ -70,7 +70,7 @@ def mapa_clusters(tabla, varianza, ruta: Path):
 
 def perfil_clusters(perfil, centros_z, nombres, ruta: Path):
     cols = list(C.VARIABLES)
-    cmap = LinearSegmentedColormap.from_list("div", ["#257de0", "#f2f2f2", "#f47230"])
+    cmap = LinearSegmentedColormap.from_list("div", ["#1A73E8", "#FFFFFF", "#8B1A1A"])    # azul - blanco - rojo oscuro
     fig, ax = plt.subplots(figsize=(10, 2.2 + 0.9 * len(perfil)))
     m = centros_z[cols].values
     lim = max(1.0, float(np.abs(m).max()))
@@ -80,7 +80,9 @@ def perfil_clusters(perfil, centros_z, nombres, ruta: Path):
            "proporcion_exportada": "{:.0%}", "proporcion_arabica": "{:.0%}", "consumo_interno_sobre_produccion": "{:.0%}"}
     for i, c in enumerate(perfil.index):
         for j, v in enumerate(cols):
-            ax.text(j, i, fmt[v].format(perfil.loc[c, v]), ha="center", va="center", fontsize=9.5, color=TEXTO)
+            fuerte = abs(m[i, j]) > 0.65 * lim
+            ax.text(j, i, fmt[v].format(perfil.loc[c, v]), ha="center", va="center", fontsize=9.5,
+                    color="white" if fuerte else TEXTO, fontweight="bold" if fuerte else "normal")
     ax.set_xticks(range(len(cols)), [ETIQUETAS_VAR[v] for v in cols], fontsize=8.5, color=TEXTO)
     ax.xaxis.tick_top()
     ax.set_yticks(range(len(perfil)), [f"{nombres[int(c)]}\n(n = {int(perfil.loc[c, 'n_paises'])})" for c in perfil.index],
@@ -88,30 +90,29 @@ def perfil_clusters(perfil, centros_z, nombres, ruta: Path):
     for lado in ax.spines.values():
         lado.set_visible(False)
     ax.tick_params(length=0)
-    fig.suptitle("Perfil de cada segmento: mediana en unidades originales", x=0.01, ha="left", color=TEXTO, fontsize=13, y=1.02)
-    fig.text(0.01, -0.04, "Color: distancia del centroide a la media de todos los países (azul = menos, naranja = más; "
-             "en desviaciones estándar).", fontsize=8, color=TEXTO_2)
+    fig.text(0.01, -0.04, "Valores: mediana en unidades originales. Color: distancia del centroide a la media de todos los "
+             "países (azul = menos, rojo oscuro = más; en desviaciones estándar).", fontsize=8, color=TEXTO_2)
     _guardar(fig, ruta)
 
 
 def seleccion_k(evaluacion, k_elegido, ruta: Path):
-    fig, ejes = plt.subplots(1, 2, figsize=(10, 3.8))
-    for ax, col, titulo, etiqueta in ((ejes[0], "inercia", "Codo: inercia", "Inercia (suma de distancias²)"),
-                                      (ejes[1], "silueta", "Silueta promedio", "Silueta (−1 a 1)")):
+    fig, ejes = plt.subplots(1, 3, figsize=(10.5, 3.4))
+    paneles = (("inercia", "Inercia (codo)"), ("silueta", "Silueta promedio (mayor = mejor)"),
+               ("davies_bouldin", "Davies-Bouldin (menor = mejor)"))
+    for ax, (col, titulo) in zip(ejes, paneles, strict=True):
         _estilo(ax)
-        ax.plot(evaluacion["k"], evaluacion[col], color=COLORES[0], linewidth=2, marker="o", markersize=8,
+        ax.plot(evaluacion["k"], evaluacion[col], color=COLORES[0], linewidth=2, marker="o", markersize=7,
                 markeredgecolor="white", markeredgewidth=1.5)
         e = evaluacion[evaluacion["k"] == k_elegido].iloc[0]
-        ax.scatter([k_elegido], [e[col]], s=140, color=COLORES[1], zorder=4, edgecolor="white", linewidth=1.5)
+        ax.scatter([k_elegido], [e[col]], s=120, color=COLORES[1], zorder=4, edgecolor="white", linewidth=1.5)
         ax.annotate(f"k = {k_elegido}", (k_elegido, e[col]), xytext=(8, 8), textcoords="offset points", fontsize=9, color=TEXTO)
-        ax.set_title(titulo, loc="left", color=TEXTO, fontsize=11)
-        ax.set_xlabel("Número de clusters (k)", color=TEXTO)
-        ax.set_ylabel(etiqueta, color=TEXTO)
+        ax.set_title(titulo, loc="left", color=TEXTO, fontsize=11, fontweight="bold")
+        ax.set_xlabel("Número de clusters (k)", color=TEXTO_2, fontsize=9)
         ax.set_xticks(list(evaluacion["k"]))
     ejes[1].axhline(0.25, color=TEXTO_2, linewidth=1, linestyle="--")
-    ejes[1].text(evaluacion["k"].min(), 0.255, "0.25: por debajo no hay estructura sustancial", fontsize=8, color=TEXTO_2)
+    ejes[1].text(evaluacion["k"].min(), 0.255, "0,25: bajo este valor no hay\nestructura sustancial", fontsize=8, color=TEXTO_2)
     ejes[1].set_ylim(0, max(0.3, float(evaluacion["silueta"].max()) + 0.05))
-    fig.suptitle("Elección del número de clusters", x=0.01, ha="left", color=TEXTO, fontsize=13, y=1.04)
+    fig.tight_layout()
     _guardar(fig, ruta)
 
 
@@ -128,7 +129,8 @@ def estabilidad_paises(tabla, ari_medio, ruta: Path):
         ax.text(v + 0.01, yi, f"{v:.2f}", va="center", fontsize=8, color=TEXTO_2)
     ax.set_xlim(0, 1.08)
     ax.set_xlabel("Fracción de remuestreos en que el país queda con sus compañeros de segmento", color=TEXTO)
-    ax.set_title(f"Estabilidad por país (ARI medio de la solución: {ari_medio:.2f})", loc="left", color=TEXTO, fontsize=12)
+    ax.axvline(0.70, color=TEXTO_2, linewidth=1, linestyle="--")
+    ax.text(0.71, len(d) - 0.6, "0,70", fontsize=8, color=TEXTO_2)
     nombres = d.drop_duplicates("cluster").sort_values("cluster")
     handles = [plt.Rectangle((0, 0), 1, 1, color=COLORES[int(r.cluster) % 3]) for r in nombres.itertuples()]
     ax.legend(handles, list(nombres["cluster_nombre"]), frameon=False, fontsize=8.5, loc="lower right", labelcolor=TEXTO)
