@@ -46,4 +46,18 @@ USDA_A_ISO3 = {
     "Congo (Brazzaville)": "COG", "Cote d'Ivoire": "CIV", "Tanzania, United Republic of": "TZA",
     "Bolivia": "BOL", "Venezuela": "VEN", "Central African Republic": "CAF",
     "Korea, South": "KOR", "Russia": "RUS", "Turkey": "TUR", "Timor-Leste": "TLS",
+    # Países que USDA reporta pero FAO no (no producen café a escala): solo consumo/importación
+    "Albania": "ALB", "Algeria": "DZA", "Argentina": "ARG", "Armenia": "ARM", "Australia": "AUS",
+    "Bosnia and Herzegovina": "BIH", "Canada": "CAN", "Chile": "CHL", "Croatia": "HRV", "Egypt": "EGY",
+    "Georgia": "GEO", "Iran": "IRN", "Japan": "JPN", "Jordan": "JOR", "Kazakhstan": "KAZ", "Kosovo": "XKX",
+    "Montenegro": "MNE", "Morocco": "MAR", "New Zealand": "NZL", "North Macedonia": "MKD", "Norway": "NOR",
+    "Senegal": "SEN", "Serbia": "SRB", "Singapore": "SGP", "South Africa": "ZAF", "Switzerland": "CHE",
+    "Ukraine": "UKR", "United Kingdom": "GBR", "Uruguay": "URY", "Yemen (Sanaa)": "YEM",
 }
+
+# Agregados de USDA que no son países: se excluyen a propósito (no cuentan como "sin ISO3")
+USDA_AGREGADOS = {"European Union"}
+
+# Un país real tiene código ISO3 de tres letras; OWID_* y FAO_* son agregados regionales o por ingreso
+ISO3_PATRON = r"[A-Z]{3}"
+
