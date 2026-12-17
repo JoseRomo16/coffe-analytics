@@ -27,6 +27,7 @@ def main() -> None:
     ap.add_argument("--dataset", default="cafe_global", help="dataset de BigQuery")
     ap.add_argument("--esquema", default="cafe", help="esquema de Postgres")
     ap.add_argument("--duckdb", type=Path, default=AQUI / "cafe.duckdb")
+    ap.add_argument("--permitir-errores", action="store_true", help="cargar aunque el reporte de calidad tenga errores")
     ap.add_argument("--sin-descarga", action="store_true", help="no descargar; usar --raw")
     ap.add_argument("--raw", type=Path, help="carpeta con una descarga previa")
     ap.add_argument("--incluir-encuestas", type=Path, default=AQUI.parent / "outputs/looker_base_limpia.csv",
@@ -42,6 +43,13 @@ def main() -> None:
     for nombre, t in tablas.items():
         print(f"  {nombre}: {len(t):,} filas")
     print("\nReporte de calidad:\n", tablas["reporte_calidad"].to_string(index=False))
+
+    try:
+        transform.validar(tablas["reporte_calidad"])
+    except transform.CalidadError as e:
+        if not a.permitir_errores:
+            sys.exit(f"\nNo se carga nada: {e}\n(usa --permitir-errores para forzar)")
+        print(f"\nAVISO (se carga igual por --permitir-errores): {e}")
 
     print(f"\nCargando en {a.destino} ...")
     if a.destino == "duckdb":

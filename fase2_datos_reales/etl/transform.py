@@ -111,23 +111,35 @@ def dim_pais(fao: pd.DataFrame, usda_ancho: pd.DataFrame | None = None) -> pd.Da
     return d.sort_values("iso3").reset_index(drop=True)
 
 
+class CalidadError(RuntimeError):
+    """El reporte de calidad tiene reglas de severidad 'error' incumplidas."""
+
+
+def validar(reporte: pd.DataFrame) -> None:
+    """Detiene el pipeline si alguna regla de severidad 'error' tiene filas. Los avisos no detienen."""
+    malas = reporte[(reporte["severidad"] == "error") & (reporte["filas"] > 0)]
+    if len(malas):
+        raise CalidadError("Reglas de calidad incumplidas:\n" + malas[["tabla", "regla", "filas", "detalle"]].to_string(index=False))
+
+
 def reporte_calidad(fao: pd.DataFrame, usda_largo: pd.DataFrame) -> pd.DataFrame:
     """Las mismas ideas de la Parte A, aplicadas a datos oficiales."""
     chk = []
-    def add(tabla, regla, n, detalle=""):
-        chk.append({"tabla": tabla, "regla": regla, "filas": int(n), "detalle": detalle})
+    def add(tabla, regla, n, detalle="", severidad="error"):
+        chk.append({"tabla": tabla, "regla": regla, "severidad": severidad, "filas": int(n), "detalle": detalle})
 
     add("fao", "llave (iso3, anio) duplicada", fao.duplicated(["iso3", "anio"]).sum())
     add("fao", "producción negativa", (fao["produccion_t"] < 0).sum())
-    add("fao", "producción sin rendimiento (no se puede calcular área)", fao["rendimiento_t_ha"].isna().sum())
+    add("fao", "producción sin rendimiento (no se puede calcular área)", fao["rendimiento_t_ha"].isna().sum(),
+        severidad="aviso")
     alto = fao[fao["rendimiento_t_ha"] > 4]
     add("fao", "rendimiento > 4 t/ha de café verde (revisar)", len(alto),
-        ", ".join(sorted(set(alto["iso3"])))[:200])
+        ", ".join(sorted(set(alto["iso3"])))[:200], severidad="aviso")
     g = fao.groupby("anio")
     suma = (g["produccion_t"].sum() + g["produccion_entidades_historicas_t"].first()) / g["produccion_mundial_t"].first()
     fuera = suma[(suma < 0.995) | (suma > 1.005)]
     add("fao", "países + entidades históricas difieren del total mundial en más de 0,5 %", len(fuera),
-        ", ".join(map(str, fuera.index[:10])))
+        ", ".join(map(str, fuera.index[:10])), severidad="aviso")
     sin_iso = usda_largo[usda_largo["iso3"].isna() & ~usda_largo["es_agregado"]]["pais"].unique()
     add("usda", "país USDA sin código ISO3 (no se cruza con FAO)", len(sin_iso), ", ".join(sorted(sin_iso))[:300])
     add("usda", "unidad distinta de 1000 bolsas de 60 kg (valor_t vacío)", usda_largo["valor_t"].isna().sum())

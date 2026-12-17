@@ -145,3 +145,21 @@ def test_extract_reintenta_y_no_pisa_descargas(tmp_path, monkeypatch):
     c1 = extract.extraer(tmp_path, ["owid_produccion"])
     c2 = extract.extraer(tmp_path, ["owid_produccion"])
     assert c1 != c2 and (c1 / "manifest.json").exists() and len(llamadas) == 3   # 1 reintento + 1 + 1
+
+
+def test_validar_detiene_con_errores_y_deja_pasar_avisos():
+    ok = pd.DataFrame([{"tabla": "fao", "regla": "r1", "severidad": "aviso", "filas": 5, "detalle": ""},
+                       {"tabla": "fao", "regla": "r2", "severidad": "error", "filas": 0, "detalle": ""}])
+    transform.validar(ok)   # no lanza
+    mal = pd.concat([ok, pd.DataFrame([{"tabla": "usda", "regla": "valor negativo", "severidad": "error",
+                                        "filas": 2, "detalle": ""}])])
+    with pytest.raises(transform.CalidadError, match="valor negativo"):
+        transform.validar(mal)
+
+
+def test_reporte_detecta_llave_duplicada(carpeta_raw):
+    fao, _ = transform.transformar_fao(carpeta_raw)
+    largo = pd.DataFrame({"iso3": ["COL"], "pais": ["Colombia"], "valor": [1.0], "valor_t": [60.0], "es_agregado": [False]})
+    rep = transform.reporte_calidad(pd.concat([fao, fao.iloc[[0]]]), largo)
+    with pytest.raises(transform.CalidadError, match="llave"):
+        transform.validar(rep)
