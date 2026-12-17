@@ -1,7 +1,6 @@
 """Lectura y estandarización (las correcciones que no cambian la decisión)."""
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 from . import config as C

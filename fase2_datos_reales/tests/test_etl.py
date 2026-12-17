@@ -1,7 +1,6 @@
 """Tests del ETL con archivos pequeños que imitan el formato de OWID y de USDA PSD.
 Los números son inventados: solo prueban la lógica, no describen la realidad.
 """
-import io
 import sys
 import zipfile
 from pathlib import Path
