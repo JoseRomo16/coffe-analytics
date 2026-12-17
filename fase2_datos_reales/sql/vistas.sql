@@ -78,3 +78,69 @@ SELECT
   u.produccion_arabica_t / NULLIF(u.produccion_t, 0) AS proporcion_arabica
 FROM {ds}usda_psd_cafe_pais_anio u
 JOIN {ds}dim_pais d ON d.iso3 = u.iso3;
+
+-- 5. Mart de features: una fila por país, lista para segmentación (fase 3, K-means) y para Looker.
+--    Ventana de 5 años que termina en el último año FAO con datos. Las razones USDA se calculan como
+--    razón de sumas (no promedio de razones) para que un año chico no pese igual que uno grande.
+--    Países sin datos USDA (o sin FAO) quedan con NULL en esas columnas; el modelo decide cómo tratarlos.
+CREATE OR REPLACE VIEW {ds}v_mart_pais_features AS
+WITH ref AS (
+  SELECT MAX(anio) AS anio_ref FROM {ds}fao_produccion_pais_anio WHERE produccion_t IS NOT NULL
+),
+fao_w AS (
+  SELECT
+    f.iso3,
+    COUNT(f.produccion_t) AS n_anios_fao,
+    AVG(f.produccion_t) AS produccion_media_5a_t,
+    AVG(f.rendimiento_t_ha) AS rendimiento_medio_5a_t_ha,
+    AVG(f.area_cosechada_ha) AS area_media_5a_ha,
+    AVG(f.participacion_mundial) AS participacion_mundial_media_5a
+  FROM {ds}fao_produccion_pais_anio f
+  CROSS JOIN ref r
+  WHERE f.anio BETWEEN r.anio_ref - 4 AND r.anio_ref
+  GROUP BY f.iso3
+),
+vol AS (   -- coeficiente de variación de la producción en 10 años: qué tan inestable es el país
+  SELECT
+    f.iso3,
+    STDDEV_SAMP(f.produccion_t) / NULLIF(AVG(f.produccion_t), 0) AS coef_variacion_produccion_10a
+  FROM {ds}fao_produccion_pais_anio f
+  CROSS JOIN ref r
+  WHERE f.anio BETWEEN r.anio_ref - 9 AND r.anio_ref
+  GROUP BY f.iso3
+),
+usda_w AS (
+  SELECT
+    u.iso3,
+    SUM(u.exportaciones_t) / NULLIF(SUM(u.produccion_t), 0) AS proporcion_exportada,
+    SUM(u.produccion_arabica_t) / NULLIF(SUM(u.produccion_t), 0) AS proporcion_arabica,
+    SUM(u.consumo_interno_t) / NULLIF(SUM(u.produccion_t), 0) AS consumo_interno_sobre_produccion,
+    SUM(u.existencias_finales_t) / NULLIF(SUM(u.produccion_t), 0) AS existencias_sobre_produccion
+  FROM {ds}usda_psd_cafe_pais_anio u
+  CROSS JOIN ref r
+  WHERE u.anio_mercado BETWEEN r.anio_ref - 4 AND r.anio_ref
+  GROUP BY u.iso3
+)
+SELECT
+  d.iso3,
+  d.pais,
+  d.pais_es,
+  d.grupo,
+  r.anio_ref,
+  w.n_anios_fao,
+  w.produccion_media_5a_t,
+  w.rendimiento_medio_5a_t_ha,
+  w.area_media_5a_ha,
+  w.participacion_mundial_media_5a,
+  c.crecimiento_anual_compuesto AS crecimiento_anual_compuesto_10a,
+  v.coef_variacion_produccion_10a,
+  s.proporcion_exportada,
+  s.proporcion_arabica,
+  s.consumo_interno_sobre_produccion,
+  s.existencias_sobre_produccion
+FROM {ds}dim_pais d
+CROSS JOIN ref r
+LEFT JOIN fao_w w ON w.iso3 = d.iso3
+LEFT JOIN vol v ON v.iso3 = d.iso3
+LEFT JOIN {ds}v_crecimiento_10a c ON c.iso3 = d.iso3
+LEFT JOIN usda_w s ON s.iso3 = d.iso3;
