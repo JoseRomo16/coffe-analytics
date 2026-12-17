@@ -1,0 +1,13 @@
+﻿escenario,n,ari_vs_base,silueta
+"Sin los dos mayores productores (BRA, VNM)",29,0.9072037430422975,0.18512958591766382
+Sin países con exportado/producido > 1 (recortados),28,0.29111531190926276,0.21567588709563287
+"Sin los 4 países foco (COL, HND, GTM, PER)",27,1.0,0.18147852260544
+"Umbral de producción 5,000 t",37,0.6920529801324503,
+"Umbral de producción 20,000 t",30,0.9188678805399483,
+Sin la variable produccion_media_5a_t,31,0.17398945518453426,0.24282244797874994
+Sin la variable rendimiento_medio_5a_t_ha,31,0.8856580807770332,0.19462362185792773
+Sin la variable crecimiento_anual_compuesto_10a,31,0.5235753365709719,0.20677755202251677
+Sin la variable coef_variacion_produccion_10a,31,0.8853126156122827,0.20503788106360876
+Sin la variable proporcion_exportada,31,0.436120360093723,0.2000460038167636
+Sin la variable proporcion_arabica,31,0.9196131669666555,0.24209237109179738
+Sin la variable consumo_interno_sobre_produccion,31,0.436120360093723,0.19221428266630428
