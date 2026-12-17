@@ -100,7 +100,7 @@ Todas se **estandarizan** (z-score) antes de ajustar, porque K-means mide distan
 
 | Variable | Media | Mediana | Desv. | Mín. | Máx. | Asim. orig. | Curt. orig. | Asim. transf. | Curt. transf. |
 |---|---|---|---|---|---|---|---|---|---|
-| Producción media 5 años (t) | 341.338,764 | 79.831,514 | 666.005,049 | 19.262,198 | 3.321.375,000 | 3,618 | 14,281 | 0,594 | -0,350 |
+| Producción media 5 años (t) | 341.339 | 79.832 | 666.005 | 19.262 | 3.321.375 | 3,618 | 14,281 | 0,594 | -0,350 |
 | Rendimiento (t/ha) | 0,862 | 0,614 | 0,734 | 0,140 | 3,419 | 2,285 | 5,471 | 0,334 | 0,559 |
 | Crecimiento anual 10 años | 0,016 | 0,011 | 0,056 | -0,074 | 0,236 | 2,009 | 7,336 | 2,009 | 7,336 |
 | Variabilidad (coef. de variación) | 0,141 | 0,128 | 0,081 | 0,035 | 0,370 | 1,212 | 1,222 | 1,212 | 1,222 |
@@ -137,6 +137,8 @@ Todas se **estandarizan** (z-score) antes de ajustar, porque K-means mide distan
 *Notas: la estabilidad de esta tabla usa 100 remuestreos del 80 % (el valor principal, con 200, es 0,591).*
 
 *Lectura: ninguna métrica señala un k claro. La silueta es prácticamente igual en k = 2, 3 y 4 (0,178 a 0,180) y sube a 0,195 en k = 5; Davies-Bouldin mejora siempre al aumentar k; Calinski-Harabasz es máximo en k = 3 (8,14). Desde k = 4 aparecen clusters de un solo país.*
+
+![Figura 1. Elección del número de clusters: inercia (codo) y silueta promedio para k = 2 a 6.](../fase3_segmentacion/outputs/graficos/g3_seleccion_k.png)
 
 **Criterio y decisión.** Se aplicó una regla fijada antes de mirar los resultados: (1) se descartan los k con algún cluster de menos de 3 países; (2) entre los restantes se toma la mayor silueta, y si hay varias a menos de 0,01 de la mejor, desempata el menor Davies-Bouldin. Resultó **k = 3**. La elección prioriza que los segmentos sean **utilizables y explicables** (tamaño mínimo y lectura de negocio) por sobre un óptimo estadístico, que no existe: k = 5 tiene la mejor silueta pero deja dos clusters con un solo país. k = 3 es además el de mayor estabilidad por remuestreo (0,599).
 
@@ -180,6 +182,10 @@ Todas se **estandarizan** (z-score) antes de ajustar, porque K-means mide distan
 *Notas: «% de la producción» se refiere a los 31 países segmentados (suma de producción media 5 años: 10.581.502 t, el 95,9 % de la suma de los 116 países del mart). Variab. = coeficiente de variación de la producción a 10 años.*
 
 *Lectura: los segmentos se diferencian sobre todo por **escala** (364.126 t frente a unas 46.000-52.000 t), por **orientación exportadora** (12 % frente a 93-95 %) y por **tendencia** (+2,6 % frente a −1,8 % y −1,2 %). Rendimiento, variabilidad y proporción de arábica separan menos.*
+
+![Figura 2. Los 31 países proyectados en dos componentes principales; los países foco aparecen etiquetados.](../fase3_segmentacion/outputs/graficos/g1_mapa_clusters.png)
+
+![Figura 3. Perfil de cada segmento: medianas en unidades originales y distancia del centroide a la media.](../fase3_segmentacion/outputs/graficos/g2_perfil_clusters.png)
 
 ### 4.2 Descripción de cada segmento
 
@@ -311,10 +317,12 @@ Todos en `fase3_segmentacion/outputs/graficos/`, con colores de una paleta valid
 
 | Archivo | Qué muestra |
 |---|---|
-| `g1_mapa_clusters.png` | Proyección PCA en 2 componentes (explican 29,5 % y 25,4 % de la varianza); países foco etiquetados |
-| `g2_perfil_clusters.png` | Medianas por segmento en unidades originales; color = distancia del centroide a la media, en desviaciones estándar |
-| `g3_seleccion_k.png` | Inercia y silueta para k = 2 a 6, con la línea de 0,25 |
-| `g4_estabilidad_paises.png` | Estabilidad por país en los remuestreos |
+| `g1_mapa_clusters.png` (Figura 2) | Proyección PCA en 2 componentes (explican 29,5 % y 25,4 % de la varianza); países foco etiquetados |
+| `g2_perfil_clusters.png` (Figura 3) | Medianas por segmento en unidades originales; color = distancia del centroide a la media, en desviaciones estándar |
+| `g3_seleccion_k.png` (Figura 1) | Inercia y silueta para k = 2 a 6, con la línea de 0,25 |
+| `g4_estabilidad_paises.png` (Figura 4) | Estabilidad por país en los remuestreos |
+
+![Figura 4. Estabilidad por país: fracción de remuestreos en que el país queda con sus compañeros de segmento.](../fase3_segmentacion/outputs/graficos/g4_estabilidad_paises.png)
 
 ### H. Reproducibilidad
 ```bash
