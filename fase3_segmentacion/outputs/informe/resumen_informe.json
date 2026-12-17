@@ -1,0 +1,74 @@
+{
+  "k": 3,
+  "n": 31,
+  "mart_filas": 116,
+  "iso3_duplicados": 0,
+  "embudo_exclusion": {
+    "producción media < N t": 43,
+    "menos de N años de producción FAO": 38,
+    "sin dato: proporcion_exportada": 4
+  },
+  "excluidos_con_prod_ge_umbral": [
+    "CAF",
+    "MWI",
+    "TLS",
+    "YEM"
+  ],
+  "corr_area_vs_produccion_log": 0.8653936832174643,
+  "corr_area_vs_produccion_original": 0.826084160296152,
+  "corr_mayores": {
+    "proporcion_exportada ~ consumo_interno_sobre_produccion": -0.683,
+    "produccion_media_5a_t ~ rendimiento_medio_5a_t_ha": 0.41,
+    "rendimiento_medio_5a_t_ha ~ coef_variacion_produccion_10a": -0.391,
+    "produccion_media_5a_t ~ crecimiento_anual_compuesto_10a": 0.342
+  },
+  "semillas_ari_medio": 0.37650182511330116,
+  "semillas_ari_min": -0.04633448031309921,
+  "semillas_pct_identicas": 0.04,
+  "remuestreo_ari_medio": 0.5913292234398065,
+  "remuestreo_ari_p10": 0.20849871106607062,
+  "reglas": {
+    "1": {
+      "fidelidad_ajuste": 0.7741935483870968,
+      "fidelidad_loo": 0.7096774193548387,
+      "reglas": "|--- produccion_media_5a_t <= 134385.680\n|   |--- class: 1\n|--- produccion_media_5a_t >  134385.680\n|   |--- class: 0\n"
+    },
+    "2": {
+      "fidelidad_ajuste": 0.9354838709677419,
+      "fidelidad_loo": 0.7741935483870968,
+      "reglas": "|--- produccion_media_5a_t <= 134385.680\n|   |--- consumo_interno_sobre_produccion <= 0.559\n|   |   |--- class: 1\n|   |--- consumo_interno_sobre_produccion >  0.559\n|   |   |--- class: 2\n|--- produccion_media_5a_t >  134385.680\n|   |--- produccion_media_5a_t <= 206918.219\n|   |   |--- class: 0\n|   |--- produccion_media_5a_t >  206918.219\n|   |   |--- class: 0\n"
+    },
+    "3": {
+      "fidelidad_ajuste": 0.9354838709677419,
+      "fidelidad_loo": 0.7741935483870968,
+      "reglas": "|--- produccion_media_5a_t <= 134385.680\n|   |--- consumo_interno_sobre_produccion <= 0.559\n|   |   |--- class: 1\n|   |--- consumo_interno_sobre_produccion >  0.559\n|   |   |--- proporcion_arabica <= 0.540\n|   |   |   |--- class: 2\n|   |   |--- proporcion_arabica >  0.540\n|   |   |   |--- class: 2\n|--- produccion_media_5a_t >  134385.680\n|   |--- consumo_interno_sobre_produccion <= 0.371\n|   |   |--- class: 0\n|   |--- consumo_interno_sobre_produccion >  0.371\n|   |   |--- class: 0\n"
+    }
+  },
+  "produccion_total_segmentada_t": 10581501.6945,
+  "produccion_segmentada_pct_de_mundo_aprox": null,
+  "produccion_segmentada_pct_del_mart": 0.958732065080832,
+  "nombres": {
+    "2": "Orientados al consumo interno",
+    "0": "Exportadores de mayor escala",
+    "1": "Exportadores de menor escala"
+  },
+  "ordenes_pais_dist": [
+    {
+      "iso3": "DOM",
+      "silueta_pais": -0.075
+    },
+    {
+      "iso3": "CHN",
+      "silueta_pais": -0.05
+    },
+    {
+      "iso3": "BOL",
+      "silueta_pais": -0.014
+    }
+  ],
+  "silueta_negativa": [
+    "BOL",
+    "CHN",
+    "DOM"
+  ]
+}

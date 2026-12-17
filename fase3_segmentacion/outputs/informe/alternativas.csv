@@ -1,0 +1,7 @@
+﻿metodo,n_clusters,ari_vs_kmeans,ruido
+"GMM (diagonal), k = 3 fijo",3,0.21135376171964326,
+"GMM (diagonal), k por BIC = 4",4,0.13275686673448628,
+"Jerárquico Ward, k = 3",3,0.7072620933349579,
+"DBSCAN eps = P50 de dist. al 3.er vecino (2.19), min_samples = 3",1,0.05097198836675341,7.0
+"DBSCAN eps = P75 de dist. al 3.er vecino (2.57), min_samples = 3",1,0.09400876765708718,5.0
+"DBSCAN eps = P90 de dist. al 3.er vecino (3.39), min_samples = 3",1,0.019691396788373554,2.0

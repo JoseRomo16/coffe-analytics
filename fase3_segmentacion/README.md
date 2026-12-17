@@ -32,7 +32,11 @@ Colombia, Honduras, Guatemala y Perú caen **en el mismo segmento**, con estabil
 | K-means vs. Ward (ARI) | 0,71 | Coinciden en lo grueso |
 | Umbral de producción 20.000 t / 5.000 t (ARI) | 0,92 / 0,69 | Estable al subir el umbral, menos al bajarlo |
 
-Lectura honesta: el segmento de **consumo interno** es nítido y robusto (exporta 12 %, el resto 93-95 %). La frontera entre exportadores grandes y pequeños es difusa: el país de la frontera puede cambiar de lado con otra muestra, y por eso se publica la estabilidad por país (`g4_estabilidad_paises.png`) y no solo la etiqueta.
+Lectura honesta: el segmento de **consumo interno** es el que más se distingue en las variables que lo definen (exporta 12 %, el resto 93-95 %), pero **sus miembros individuales son inseguros**: BOL, CHN y DOM tienen silueta negativa y CHN la estabilidad más baja (0,39). La frontera entre exportadores grandes y pequeños también es difusa. Por eso se publica la estabilidad por país (`g4_estabilidad_paises.png`) y no solo la etiqueta.
+
+Otras pruebas (detalle en el [informe técnico-ejecutivo](../docs/informe_segmentacion_paises.md)): con una sola inicialización por semilla solo el 4 % de las corridas repite la solución; GMM y DBSCAN no la confirman (ARI 0,21 y encuentra un solo grupo); y sin los 3 países con exportado/producido > 1 (IND, KEN, THA) el ARI cae a 0,29. Es un mapa de trabajo, no una clasificación definitiva.
+
+> Informe completo (calidad de datos, alternativas, pruebas, regla de asignación, plan de acción y limitaciones): [`docs/informe_segmentacion_paises.md`](../docs/informe_segmentacion_paises.md). Las cifras salen de `analisis_informe.py`.
 
 ## Método
 - **Filtro:** al menos 3 años de producción FAO, producción media ≥ 10.000 t y las 7 variables completas. Quedan fuera 85 países, cada uno con su motivo (`segmentacion_paises.motivo_exclusion`). CAF, MWI, TLS y YEM tienen producción suficiente pero no datos USDA.

@@ -29,6 +29,7 @@ Proyecto de práctica para el rol **Junior Data Analyst – Latin America** (an�
 ├── outputs/                        # base_limpia.csv, filas_marcadas.csv, indicadores, gráficos, CSV para Looker
 ├── looker/guia_looker_studio.md    # Parte C paso a paso
 ├── docs/conclusiones.md            # Parte D: conclusiones, limitaciones, recomendación y nota de uso de IA
+├── docs/informe_segmentacion_paises.md  # informe técnico-ejecutivo de la fase 3 (K-means de países)
 ├── fase2_datos_reales/             # ETL FAOSTAT (vía OWID) + USDA PSD → DuckDB/BigQuery/Postgres → Looker
 └── fase3_segmentacion/             # K-means de países productores sobre el mart de la fase 2
 ```
