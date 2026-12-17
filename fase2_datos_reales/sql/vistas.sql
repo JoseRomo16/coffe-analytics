@@ -100,6 +100,13 @@ fao_w AS (
   WHERE f.anio BETWEEN r.anio_ref - 4 AND r.anio_ref
   GROUP BY f.iso3
 ),
+base AS (  -- media de 5 años que termina 10 años antes: punto de partida del crecimiento
+  SELECT f.iso3, AVG(f.produccion_t) AS produccion_media_base_t
+  FROM {ds}fao_produccion_pais_anio f
+  CROSS JOIN ref r
+  WHERE f.anio BETWEEN r.anio_ref - 14 AND r.anio_ref - 10
+  GROUP BY f.iso3
+),
 vol AS (   -- coeficiente de variación de la producción en 10 años: qué tan inestable es el país
   SELECT
     f.iso3,
@@ -132,7 +139,9 @@ SELECT
   w.rendimiento_medio_5a_t_ha,
   w.area_media_5a_ha,
   w.participacion_mundial_media_5a,
-  c.crecimiento_anual_compuesto AS crecimiento_anual_compuesto_10a,
+  -- media 5a actual vs. media 5a de hace 10 años. No exige un año exacto, así que no pierde países cuyo
+  -- último dato es anterior al máximo global (p. ej. Nicaragua sin 2024), como hace v_crecimiento_10a.
+  POWER(w.produccion_media_5a_t / NULLIF(b.produccion_media_base_t, 0), 1.0 / 10) - 1 AS crecimiento_anual_compuesto_10a,
   v.coef_variacion_produccion_10a,
   s.proporcion_exportada,
   s.proporcion_arabica,
@@ -142,5 +151,5 @@ FROM {ds}dim_pais d
 CROSS JOIN ref r
 LEFT JOIN fao_w w ON w.iso3 = d.iso3
 LEFT JOIN vol v ON v.iso3 = d.iso3
-LEFT JOIN {ds}v_crecimiento_10a c ON c.iso3 = d.iso3
+LEFT JOIN base b ON b.iso3 = d.iso3
 LEFT JOIN usda_w s ON s.iso3 = d.iso3;

@@ -118,6 +118,8 @@ def test_carga_duckdb_y_vistas(carpeta_raw, tmp_path):
     assert m.anio_ref == 2022 and m.n_anios_fao == 5
     assert m.produccion_media_5a_t == pytest.approx(sum(700_000 + 10_000 * k for k in range(6, 11)) / 5)
     assert m.proporcion_exportada == pytest.approx(0.8)
+    base = 700_000   # ventana 2008-2012: en el fixture solo existe 2012
+    assert m.crecimiento_anual_compuesto_10a == pytest.approx((m.produccion_media_5a_t / base) ** 0.1 - 1)
     assert m.proporcion_arabica == pytest.approx(100 / 12_000)
     assert con.execute("SELECT COUNT(*) FROM v_mart_pais_features").fetchone()[0] == 4      # 1 fila por país
     jpn = con.execute("SELECT produccion_media_5a_t, proporcion_exportada FROM v_mart_pais_features WHERE iso3='JPN'").fetchone()
