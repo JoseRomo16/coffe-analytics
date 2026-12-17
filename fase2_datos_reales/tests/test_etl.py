@@ -171,3 +171,45 @@ def test_reporte_detecta_llave_duplicada(carpeta_raw):
     rep = transform.reporte_calidad(pd.concat([fao, fao.iloc[[0]]]), largo)
     with pytest.raises(transform.CalidadError, match="llave"):
         transform.validar(rep)
+
+
+def test_bigquery_con_cliente_simulado(carpeta_raw, tmp_path, monkeypatch):
+    """Sin credenciales: se verifica qué se envía a BigQuery (carga por tabla y vistas con el prefijo correcto)."""
+    pytest.importorskip("google.cloud.bigquery")
+    tablas = transform.transformar(carpeta_raw, tmp_path / "processed")
+    consultas, cargas = [], []
+
+    class Job:
+        def result(self):
+            return None
+
+    class Cliente:
+        def create_dataset(self, ds, exists_ok=False):
+            cargas.append(("dataset", ds.dataset_id))
+
+        def load_table_from_dataframe(self, df, destino, job_config=None):
+            cargas.append(("tabla", destino))
+            return Job()
+
+        def query(self, sql):
+            consultas.append(sql)
+            return Job()
+
+    load.cargar_bigquery(tablas, "mi-proyecto", "cafe_global", cliente=Cliente())
+    assert ("dataset", "cafe_global") in cargas
+    assert ("tabla", "mi-proyecto.cafe_global.dim_pais") in cargas
+    assert len(consultas) == 5 and all("{ds}" not in q for q in consultas)
+    assert "FROM `mi-proyecto.cafe_global`.fao_produccion_pais_anio" in consultas[0]
+    load.cargar_bigquery({}, "mi-proyecto", "cafe_global_practica", cliente=Cliente(), vistas=False)
+    assert len(consultas) == 5   # sin vistas: no se envía SQL
+
+
+def test_duckdb_separa_la_practica_sintetica(carpeta_raw, tmp_path):
+    duckdb = pytest.importorskip("duckdb")
+    tablas = transform.transformar(carpeta_raw, tmp_path / "processed")
+    ruta = tmp_path / "cafe.duckdb"
+    load.cargar_duckdb(tablas, ruta)
+    load.cargar_duckdb({"encuestas_practica_qc": pd.DataFrame({"x": [1, 2]})}, ruta, esquema="practica", vistas=False)
+    con = duckdb.connect(str(ruta))
+    assert con.execute("SELECT COUNT(*) FROM practica.encuestas_practica_qc").fetchone()[0] == 2
+    assert con.execute("SELECT COUNT(*) FROM v_mart_pais_features").fetchone()[0] == 4
