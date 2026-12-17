@@ -29,6 +29,7 @@ def carpeta_raw(tmp_path):
         total = sum(x[3] for x in filas_p if x[2] == a)
         filas_p.append(("World", "OWID_WRL", a, total))
         filas_p.append(("South America (FAO)", None, a, 1_000_000))   # agregado regional: debe descartarse
+        filas_p.append(("Americas (FAO)", "FAO_AME", a, 2_000_000))   # agregado con código FAO_: también
     cols = ["Entity", "Code", "Year"]
     pd.DataFrame(filas_p, columns=cols + ["Coffee, green | 00000656 || Production | 005510 || tonnes"]).to_csv(
         tmp_path / FUENTES["owid_produccion"]["archivo"], index=False)
@@ -40,6 +41,11 @@ def carpeta_raw(tmp_path):
         for pais, prod in [("Colombia", 12_000), ("Vietnam", 29_000), ("Narnia", 5)]:
             psd.append(("0711100", "Coffee, Green", "XX", pais, a, a, 6, 28, "Production", 2, "(1000 60 KG BAGS)", prod))
             psd.append(("0711100", "Coffee, Green", "XX", pais, a, a, 6, 88, "Exports", 2, "(1000 60 KG BAGS)", prod * 0.8))
+        for atr in ("Arabica Production", "Robusta Production", "Domestic Consumption", "Ending Stocks"):
+            psd.append(("0711100", "Coffee, Green", "XX", "Colombia", a, a, 6, 1, atr, 2, "(1000 60 KG BAGS)", 100))
+        psd.append(("0711100", "Coffee, Green", "XX", "Japan", a, a, 6, 1, "Production", 2, "(1000 60 KG BAGS)", 0))
+        psd.append(("0711100", "Coffee, Green", "XX", "European Union", a, a, 6, 1, "Production", 2,
+                    "(1000 60 KG BAGS)", 0))
     df = pd.DataFrame(psd, columns=["Commodity_Code", "Commodity_Description", "Country_Code", "Country_Name",
                                     "Market_Year", "Calendar_Year", "Month", "Attribute_ID",
                                     "Attribute_Description", "Unit_ID", "Unit_Description", "Value"])
@@ -58,13 +64,39 @@ def test_fao_descarta_agregados_y_calcula_area(carpeta_raw):
 
 def test_usda_convierte_bolsas_a_toneladas_y_reporta_paises_sin_iso(carpeta_raw):
     fao, _ = transform.transformar_fao(carpeta_raw)
-    largo, ancho = transform.transformar_usda(carpeta_raw, dict(zip(fao.pais, fao.iso3)))
+    largo, ancho = transform.transformar_usda(carpeta_raw, dict(zip(fao.pais, fao.iso3, strict=False)))
     col = ancho[(ancho.iso3 == "COL") & (ancho.anio_mercado == 2015)].iloc[0]
     assert col.produccion_t == 12_000 * 60          # 12 millones de bolsas de 60 kg = 720.000 t
-    assert "produccion_robusta_t" in ancho.columns   # columna creada aunque no venga en el archivo
     rep = transform.reporte_calidad(fao, largo)
     fila = rep[rep.regla.str.startswith("país USDA sin código")].iloc[0]
-    assert fila.filas == 1 and "Narnia" in fila.detalle
+    assert fila.filas == 1 and "Narnia" in fila.detalle      # EU es agregado a propósito, Japón sí tiene ISO3
+    assert "JPN" in set(ancho.iso3) and "European Union" not in set(ancho.pais)
+
+
+def test_usda_falla_si_cambia_un_atributo(carpeta_raw, tmp_path):
+    fao, _ = transform.transformar_fao(carpeta_raw)
+    ruta = carpeta_raw / FUENTES["usda_psd_cafe"]["archivo"]
+    with zipfile.ZipFile(ruta) as z:
+        csv = z.read("psd_coffee.csv").decode().replace("Ending Stocks", "Stocks Final")
+    with zipfile.ZipFile(ruta, "w") as z:
+        z.writestr("psd_coffee.csv", csv)
+    with pytest.raises(ValueError, match="Ending Stocks"):
+        transform.transformar_usda(carpeta_raw, dict(zip(fao.pais, fao.iso3, strict=False)))
+
+
+def test_dim_pais_incluye_paises_solo_usda(carpeta_raw):
+    fao, _ = transform.transformar_fao(carpeta_raw)
+    _, ancho = transform.transformar_usda(carpeta_raw, dict(zip(fao.pais, fao.iso3, strict=False)))
+    dim = transform.dim_pais(fao, ancho)
+    assert {"COL", "PER", "VNM", "JPN"} == set(dim.iso3)
+    assert dim.loc[dim.iso3 == "COL", "grupo"].iloc[0] == "foco (práctica)"
+
+
+def test_suma_de_paises_cuadra_con_el_mundo(carpeta_raw):
+    fao, _ = transform.transformar_fao(carpeta_raw)
+    largo = pd.DataFrame({"iso3": ["COL"], "pais": ["Colombia"], "valor": [1.0], "valor_t": [60.0], "es_agregado": [False]})
+    rep = transform.reporte_calidad(fao, largo)
+    assert rep[rep.regla.str.startswith("países + entidades")].iloc[0].filas == 0
 
 
 def test_carga_duckdb_y_vistas(carpeta_raw, tmp_path):
@@ -81,4 +113,35 @@ def test_carga_duckdb_y_vistas(carpeta_raw, tmp_path):
     assert rank[0] == "VNM"
     dif = con.execute("SELECT diferencia_usda_vs_fao FROM v_fao_vs_usda WHERE iso3='COL' AND anio=2012").fetchone()[0]
     assert dif == pytest.approx((720_000 - 700_000) / 700_000)
-    assert con.execute("SELECT COUNT(*) FROM v_usda_balance").fetchone()[0] == 2 * len(ANIOS)
+    assert con.execute("SELECT COUNT(*) FROM v_usda_balance").fetchone()[0] == 3 * len(ANIOS)   # COL, VNM y Japón (solo USDA)
+
+
+def test_extract_rechaza_html_y_zip_falso(tmp_path):
+    from etl import extract
+    with pytest.raises(ValueError):
+        extract._validar(b"<html><body>error</body></html>", tmp_path / "x.csv")
+    with pytest.raises(ValueError):
+        extract._validar(b"no soy un zip", tmp_path / "x.zip")
+    extract._validar(b"Entity,Code,Year,v\nA,AAA,2000,1\n", tmp_path / "x.csv")
+
+
+def test_extract_reintenta_y_no_pisa_descargas(tmp_path, monkeypatch):
+    from etl import extract
+    llamadas = []
+
+    class R:
+        content = b"Entity,Code,Year,v\nA,AAA,2000,1\n"
+        def raise_for_status(self): pass
+
+    def falso_get(url, **kw):
+        llamadas.append(url)
+        if len(llamadas) == 1:
+            raise extract.requests.ConnectionError("caída")
+        return R()
+
+    monkeypatch.setattr(extract.requests, "get", falso_get)
+    monkeypatch.setattr(extract.time, "sleep", lambda s: None)
+    monkeypatch.setitem(extract.FUENTES, "owid_produccion", {**FUENTES["owid_produccion"], "metadata": None})
+    c1 = extract.extraer(tmp_path, ["owid_produccion"])
+    c2 = extract.extraer(tmp_path, ["owid_produccion"])
+    assert c1 != c2 and (c1 / "manifest.json").exists() and len(llamadas) == 3   # 1 reintento + 1 + 1

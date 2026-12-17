@@ -6,7 +6,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .fuentes import ATRIBUTOS_PSD, FUENTES, PAISES_CONTEXTO, PAISES_FOCO, USDA_A_ISO3
+from .fuentes import (ATRIBUTOS_PSD, FUENTES, ISO3_PATRON, PAISES_CONTEXTO, PAISES_FOCO, USDA_A_ISO3,
+                      USDA_AGREGADOS)
 
 T_POR_MIL_BOLSAS_60KG = 60.0   # 1.000 bolsas × 60 kg = 60.000 kg = 60 t
 
@@ -32,10 +33,15 @@ def transformar_fao(carpeta: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     df = prod.merge(rend, on=["pais", "iso3", "anio"], how="left")
 
     mundo = df[df["iso3"] == "OWID_WRL"][["anio", "produccion_t"]].rename(columns={"produccion_t": "produccion_mundial_t"})
-    # países = código ISO de 3 letras; se descartan agregados regionales de OWID/FAO (sin código u OWID_*)
-    paises = df[df["iso3"].notna() & ~df["iso3"].astype(str).str.startswith("OWID_")].copy()
+    # países = código ISO de 3 letras; se descartan los agregados (OWID_*, FAO_* y filas sin código).
+    # Si solo se filtrara OWID_*, los FAO_* (Américas, Asia...) se contarían como países y triplicarían el total.
+    paises = df[df["iso3"].fillna("").str.fullmatch(ISO3_PATRON)].copy()
     paises["area_cosechada_ha"] = paises["produccion_t"] / paises["rendimiento_t_ha"].replace(0, np.nan)
-    paises = paises.merge(mundo, on="anio", how="left")
+    # Entidades que ya no existen (p. ej. 'Ethiopia (former)', OWID_ERE) suman al total mundial pero no son países
+    historicas = (df[df["iso3"] == "OWID_ERE"].groupby("anio")["produccion_t"].sum()
+                  .rename("produccion_entidades_historicas_t").reset_index())
+    paises = paises.merge(mundo, on="anio", how="left").merge(historicas, on="anio", how="left")
+    paises["produccion_entidades_historicas_t"] = paises["produccion_entidades_historicas_t"].fillna(0)
     paises["participacion_mundial"] = paises["produccion_t"] / paises["produccion_mundial_t"]
     paises["fuente"] = "FAOSTAT vía Our World in Data"
     return paises.sort_values(["iso3", "anio"]).reset_index(drop=True), mundo
@@ -67,11 +73,20 @@ def leer_psd(ruta_zip: Path) -> pd.DataFrame:
 def transformar_usda(carpeta: Path, nombres_iso3: dict[str, str]) -> tuple[pd.DataFrame, pd.DataFrame]:
     psd = leer_psd(carpeta / FUENTES["usda_psd_cafe"]["archivo"])
     psd["atributo"] = psd["atributo"].str.strip()
+    faltan = sorted(set(ATRIBUTOS_PSD) - set(psd["atributo"]))
+    if faltan:   # USDA cambió nombres: mejor fallar que cargar columnas vacías
+        raise ValueError(f"PSD ya no trae los atributos {faltan}. Revisa ATRIBUTOS_PSD en fuentes.py")
     psd = psd[psd["atributo"].isin(ATRIBUTOS_PSD)].copy()
     en_bolsas = psd["unidad"].str.contains("1000 60 KG BAGS", case=False, na=False)
     psd["valor_t"] = np.where(en_bolsas, psd["valor"] * T_POR_MIL_BOLSAS_60KG, np.nan)
     psd["iso3"] = psd["pais"].map(lambda p: USDA_A_ISO3.get(p, nombres_iso3.get(p)))
+    psd["es_agregado"] = psd["pais"].isin(USDA_AGREGADOS)
     psd["fuente"] = "USDA FAS PSD"
+    llave = ["iso3", "anio_mercado", "atributo"]
+    repetidas = psd.dropna(subset=["iso3"]).duplicated(llave, keep=False)
+    if repetidas.any():   # p. ej. dos nombres USDA que apuntan al mismo país
+        raise ValueError("PSD: llaves (iso3, año, atributo) repetidas:\n"
+                         + psd.dropna(subset=["iso3"])[repetidas][["pais", *llave]].head(10).to_string())
 
     ancho = (psd.pivot_table(index=["iso3", "pais", "anio_mercado"], columns="atributo",
                              values="valor_t", aggfunc="first")   # PSD trae 1 fila por país-año-atributo
@@ -84,8 +99,12 @@ def transformar_usda(carpeta: Path, nombres_iso3: dict[str, str]) -> tuple[pd.Da
 
 
 # ------------------------------------------------------------------ dimensiones y calidad
-def dim_pais(fao: pd.DataFrame) -> pd.DataFrame:
+def dim_pais(fao: pd.DataFrame, usda_ancho: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Países de FAO más los que solo aparecen en USDA (consumidores/importadores)."""
     d = fao[["iso3", "pais"]].drop_duplicates("iso3").copy()
+    if usda_ancho is not None:
+        extra = usda_ancho[~usda_ancho["iso3"].isin(d["iso3"])][["iso3", "pais"]].drop_duplicates("iso3")
+        d = pd.concat([d, extra], ignore_index=True)
     d["pais_es"] = d["iso3"].map(PAISES_FOCO)
     d["grupo"] = np.select([d["iso3"].isin(PAISES_FOCO), d["iso3"].isin(PAISES_CONTEXTO)],
                            ["foco (práctica)", "gran productor"], "resto")
@@ -104,11 +123,12 @@ def reporte_calidad(fao: pd.DataFrame, usda_largo: pd.DataFrame) -> pd.DataFrame
     alto = fao[fao["rendimiento_t_ha"] > 4]
     add("fao", "rendimiento > 4 t/ha de café verde (revisar)", len(alto),
         ", ".join(sorted(set(alto["iso3"])))[:200])
-    suma = fao.groupby("anio")["produccion_t"].sum() / fao.groupby("anio")["produccion_mundial_t"].first()
-    fuera = suma[(suma < 0.97) | (suma > 1.03)]
-    add("fao", "suma de países difiere del total mundial en más de 3 %", len(fuera),
+    g = fao.groupby("anio")
+    suma = (g["produccion_t"].sum() + g["produccion_entidades_historicas_t"].first()) / g["produccion_mundial_t"].first()
+    fuera = suma[(suma < 0.995) | (suma > 1.005)]
+    add("fao", "países + entidades históricas difieren del total mundial en más de 0,5 %", len(fuera),
         ", ".join(map(str, fuera.index[:10])))
-    sin_iso = usda_largo[usda_largo["iso3"].isna()]["pais"].unique()
+    sin_iso = usda_largo[usda_largo["iso3"].isna() & ~usda_largo["es_agregado"]]["pais"].unique()
     add("usda", "país USDA sin código ISO3 (no se cruza con FAO)", len(sin_iso), ", ".join(sorted(sin_iso))[:300])
     add("usda", "unidad distinta de 1000 bolsas de 60 kg (valor_t vacío)", usda_largo["valor_t"].isna().sum())
     add("usda", "valor negativo", (usda_largo["valor"] < 0).sum())
@@ -120,7 +140,7 @@ def transformar(carpeta_raw: Path, carpeta_out: Path) -> dict[str, pd.DataFrame]
     nombres = dict(zip(fao["pais"], fao["iso3"]))
     usda_largo, usda_ancho = transformar_usda(carpeta_raw, nombres)
     tablas = {
-        "dim_pais": dim_pais(fao),
+        "dim_pais": dim_pais(fao, usda_ancho),
         "fao_produccion_pais_anio": fao,
         "fao_produccion_mundial": mundo,
         "usda_psd_cafe_largo": usda_largo,

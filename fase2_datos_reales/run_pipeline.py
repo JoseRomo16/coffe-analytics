@@ -14,6 +14,8 @@ from pathlib import Path
 import pandas as pd
 
 AQUI = Path(__file__).resolve().parent
+if hasattr(sys.stdout, "reconfigure"):   # tildes legibles en consolas de Windows
+    sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, str(AQUI))
 from etl import extract, load, transform  # noqa: E402
 
