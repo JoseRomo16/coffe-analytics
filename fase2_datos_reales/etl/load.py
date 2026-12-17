@@ -18,21 +18,26 @@ def _sentencias_vistas(prefijo: str) -> list[str]:
     return [s.strip() for s in sin_comentarios.split(";") if s.strip()]
 
 
-def cargar_duckdb(tablas: dict[str, pd.DataFrame], ruta: Path) -> None:
+def cargar_duckdb(tablas: dict[str, pd.DataFrame], ruta: Path, esquema: str | None = None, vistas: bool = True) -> None:
     import duckdb
     con = duckdb.connect(str(ruta))
+    pref = f"{esquema}." if esquema else ""
+    if esquema:
+        con.execute(f"CREATE SCHEMA IF NOT EXISTS {esquema}")
     for nombre, df in tablas.items():
         con.register("tmp_df", df)
-        con.execute(f"CREATE OR REPLACE TABLE {nombre} AS SELECT * FROM tmp_df")
+        con.execute(f"CREATE OR REPLACE TABLE {pref}{nombre} AS SELECT * FROM tmp_df")
         con.unregister("tmp_df")
-    for s in _sentencias_vistas(""):
-        con.execute(s)
+    if vistas:
+        for s in _sentencias_vistas(pref):
+            con.execute(s)
     con.close()
 
 
-def cargar_bigquery(tablas: dict[str, pd.DataFrame], proyecto: str, dataset: str, ubicacion: str = "US") -> None:
+def cargar_bigquery(tablas: dict[str, pd.DataFrame], proyecto: str, dataset: str, ubicacion: str = "US",
+                    vistas: bool = True, cliente=None) -> None:
     from google.cloud import bigquery
-    cliente = bigquery.Client(project=proyecto)
+    cliente = cliente or bigquery.Client(project=proyecto)
     ds = bigquery.Dataset(f"{proyecto}.{dataset}")
     ds.location = ubicacion
     cliente.create_dataset(ds, exists_ok=True)
@@ -40,20 +45,22 @@ def cargar_bigquery(tablas: dict[str, pd.DataFrame], proyecto: str, dataset: str
     for nombre, df in tablas.items():
         cliente.load_table_from_dataframe(df, f"{proyecto}.{dataset}.{nombre}", job_config=cfg).result()
         print(f"  BigQuery: {dataset}.{nombre} ({len(df):,} filas)")
-    for s in _sentencias_vistas(f"`{proyecto}.{dataset}`."):
-        cliente.query(s).result()
+    if vistas:
+        for s in _sentencias_vistas(f"`{proyecto}.{dataset}`."):
+            cliente.query(s).result()
 
 
-def cargar_postgres(tablas: dict[str, pd.DataFrame], url: str, esquema: str = "cafe") -> None:
+def cargar_postgres(tablas: dict[str, pd.DataFrame], url: str, esquema: str = "cafe", vistas: bool = True) -> None:
     from sqlalchemy import create_engine, text
     motor = create_engine(url)
     with motor.begin() as con:
         con.execute(text(f"CREATE SCHEMA IF NOT EXISTS {esquema}"))
-        for s in _sentencias_vistas(f"{esquema}."):          # borra vistas viejas antes de reemplazar tablas
+        for s in _sentencias_vistas(f"{esquema}.") if vistas else []:   # borra vistas viejas antes de reemplazar tablas
             nombre_vista = s.split("VIEW", 1)[1].split("AS", 1)[0].strip()
             con.execute(text(f"DROP VIEW IF EXISTS {nombre_vista} CASCADE"))
     for nombre, df in tablas.items():
         df.to_sql(nombre, motor, schema=esquema, if_exists="replace", index=False)
-    with motor.begin() as con:
-        for s in _sentencias_vistas(f"{esquema}."):
-            con.execute(text(s))
+    if vistas:
+        with motor.begin() as con:
+            for s in _sentencias_vistas(f"{esquema}."):
+                con.execute(text(s))
