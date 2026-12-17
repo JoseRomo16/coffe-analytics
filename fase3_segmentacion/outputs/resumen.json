@@ -1,0 +1,28 @@
+{
+  "k": 3,
+  "n_segmentados": 31,
+  "n_excluidos": 85,
+  "silueta": 0.1779596070014836,
+  "estabilidad_ari_medio": 0.5913292234398065,
+  "estabilidad_ari_p10": 0.20849871106607062,
+  "ari_kmeans_vs_ward": 0.7072620933349579,
+  "sensibilidad_umbral": [
+    {
+      "umbral_t": 5000,
+      "n_paises": 37,
+      "n_comunes": 31,
+      "ari_vs_base": 0.692
+    },
+    {
+      "umbral_t": 20000,
+      "n_paises": 30,
+      "n_comunes": 30,
+      "ari_vs_base": 0.919
+    }
+  ],
+  "n_exportada_recortada": 3,
+  "varianza_pca": [
+    0.2950906114542847,
+    0.2543361457111966
+  ]
+}
