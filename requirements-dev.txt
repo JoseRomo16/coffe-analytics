@@ -1,0 +1,3 @@
+-r requirements.txt
+-r fase2_datos_reales/requirements.txt
+ruff>=0.6

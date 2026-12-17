@@ -14,7 +14,7 @@ SQL_VISTAS = Path(__file__).resolve().parents[1] / "sql" / "vistas.sql"
 
 def _sentencias_vistas(prefijo: str) -> list[str]:
     texto = SQL_VISTAS.read_text(encoding="utf-8").replace("{ds}", prefijo)
-    sin_comentarios = "\n".join(l for l in texto.splitlines() if not l.strip().startswith("--"))
+    sin_comentarios = "\n".join(linea for linea in texto.splitlines() if not linea.strip().startswith("--"))
     return [s.strip() for s in sin_comentarios.split(";") if s.strip()]
 
 

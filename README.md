@@ -1,5 +1,7 @@
 # Coffee Survey QC & Global Coffee Analytics
 
+[![CI](https://github.com/JoseRomo16/coffe-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/JoseRomo16/coffe-analytics/actions/workflows/ci.yml)
+
 Proyecto de práctica para el rol **Junior Data Analyst – Latin America** (análisis de datos agrícolas y control de calidad de encuestas): control de calidad de encuestas a productores de café en Excel y Python, tablero en Looker Studio y, en una segunda fase, un pipeline con datos oficiales de FAOSTAT y USDA cargados en una base de datos.
 
 > Fase 1 usa **datos sintéticos** (408 encuestas inventadas con 185 errores sembrados). La prueba es una inferencia a partir de la vacante, no la prueba real de ninguna organización.

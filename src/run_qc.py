@@ -11,7 +11,6 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from qc import config as C                                     # noqa: E402
 from qc.graficos import generar_todos                          # noqa: E402
 from qc.indicadores import indicadores_por_region, tabla_reglas  # noqa: E402
 from qc.limpieza import estandarizar, leer_datos               # noqa: E402
