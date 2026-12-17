@@ -29,7 +29,8 @@ Proyecto de práctica para el rol **Junior Data Analyst – Latin America** (an�
 ├── outputs/                        # base_limpia.csv, filas_marcadas.csv, indicadores, gráficos, CSV para Looker
 ├── looker/guia_looker_studio.md    # Parte C paso a paso
 ├── docs/conclusiones.md            # Parte D: conclusiones, limitaciones, recomendación y nota de uso de IA
-└── fase2_datos_reales/             # ETL FAOSTAT (vía OWID) + USDA PSD → DuckDB/BigQuery/Postgres → Looker
+├── fase2_datos_reales/             # ETL FAOSTAT (vía OWID) + USDA PSD → DuckDB/BigQuery/Postgres → Looker
+└── fase3_segmentacion/             # K-means de países productores sobre el mart de la fase 2
 ```
 
 ## Correr
@@ -38,13 +39,16 @@ Proyecto de práctica para el rol **Junior Data Analyst – Latin America** (an�
 pip install -r requirements.txt
 python src/run_qc.py --datos data/raw --salida outputs --clave data/referencia/clave_errores.csv
 python src/construir_excel.py        # vuelve a generar el Excel (abrirlo en Excel recalcula las fórmulas)
-pytest -q                            # fase 1 y fase 2 (el CI corre lo mismo en cada PR)
+pytest -q                            # fases 1, 2 y 3 (el CI corre lo mismo en cada PR)
 
 # Fase 2: datos reales de FAOSTAT y USDA
 cd fase2_datos_reales && python run_pipeline.py
+
+# Fase 3: segmentación de países (lee el mart de la fase 2)
+cd ../fase3_segmentacion && python run_segmentacion.py
 ```
 
-Más detalle de la fase 2 (fuentes, validaciones, mart de features, BigQuery) en [`fase2_datos_reales/README.md`](fase2_datos_reales/README.md).
+Más detalle: [`fase2_datos_reales/README.md`](fase2_datos_reales/README.md) (fuentes, validaciones, mart de features, BigQuery) y [`fase3_segmentacion/README.md`](fase3_segmentacion/README.md) (K-means, resultados y limitaciones).
 
 ## Flujo de trabajo
 
