@@ -1,0 +1,186 @@
+﻿fila_excel,survey_id,tipo_error,detalle,detectado
+3,ENV-0296,rechazada_supervisor,estado_supervisor = Rechazada,True
+6,ENV-0385,region_mal_escrita,'Cajamarka',True
+8,ENV-0285,duracion_corta,duró 8 min (< 30),True
+9,ENV-0309,coma_decimal,area_finca_ha con coma decimal (texto),True
+11,ENV-0337,id_duplicado_conflicto,mismo survey_id con respuestas distintas,True
+12,ENV-0289,codificacion_si_no,usa_pesticidas = 'Si',True
+17,ENV-0091,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+19,ENV-0061,valor_faltante,usa_fertilizante vacío,True
+20,ENV-0375,duracion_corta,duró 13 min (< 30),True
+28,ENV-0156,region_mal_escrita,'Cuaca',True
+29,ENV-0090,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+31,ENV-0270,valor_faltante,usa_pesticidas vacío,True
+32,ENV-0081,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+33,ENV-0121,rechazada_supervisor,estado_supervisor = Rechazada,True
+34,ENV-0400,fecha_fuera_ventana,fecha 2026-12-24 fuera de 1 oct - 30 nov 2026,True
+36,ENV-0015,unidad_carga,producción en cargas (1 carga = 125 kg),True
+38,ENV-0337,id_duplicado_conflicto,fila original del id en conflicto,True
+40,ENV-0240,codificacion_si_no,usa_fertilizante = 'SI',True
+41,ENV-0281,codificacion_si_no,usa_pesticidas = 'Si',True
+43,ENV-0149,codificacion_si_no,usa_pesticidas = 'Si',True
+47,ENV-0115,region_mal_escrita,'Huila ',True
+51,ENV-0057,fecha_fuera_ventana,fecha 2026-09-12 fuera de 1 oct - 30 nov 2026,True
+54,ENV-0042,fuera_de_muestra,productor P-NAR-8411 no está en la hoja muestra,True
+57,ENV-0259,codificacion_si_no,usa_fertilizante = '0',True
+64,ENV-0119,region_mal_escrita,'huila',True
+65,ENV-0182,unidad_carga,producción en cargas (1 carga = 125 kg),True
+66,ENV-0374,codificacion_si_no,usa_fertilizante = '0',True
+67,ENV-0238,area_cafe_mayor_finca,area_cafe 5.6 > area_finca 1.9,True
+69,ENV-0133,unidad_carga,producción en cargas (1 carga = 125 kg),True
+70,ENV-0382,codificacion_si_no,usa_pesticidas = '0',True
+72,ENV-0236,valor_faltante,arboles_sombra vacío,True
+73,ENV-0217,valor_faltante,arboles_sombra vacío,True
+75,ENV-0148,coma_decimal,area_finca_ha con coma decimal (texto),True
+76,ENV-0174,unidad_arroba,"producción en arrobas (1 @ = 12,5 kg)",True
+79,ENV-0139,region_mal_escrita,'Huila ',True
+81,ENV-0140,area_cafe_mayor_finca,area_cafe 3.0 > area_finca 1.9,True
+83,ENV-0080,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+85,ENV-0102,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+86,ENV-0082,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+89,ENV-0116,codificacion_si_no,usa_pesticidas = 'Yes',True
+92,ENV-0228,region_mal_escrita,'Copan',True
+93,ENV-0054,precio_por_carga,"precio registrado por carga, no por kg",True
+97,ENV-0208,unidad_carga,producción en cargas (1 carga = 125 kg),True
+98,ENV-0099,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+100,ENV-0395,id_duplicado_conflicto,mismo survey_id con respuestas distintas,True
+104,ENV-0364,coma_decimal,area_finca_ha con coma decimal (texto),True
+106,ENV-0085,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+109,ENV-0100,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+113,ENV-0322,coma_decimal,area_finca_ha con coma decimal (texto),True
+117,ENV-0087,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+118,ENV-0038,rechazada_supervisor,estado_supervisor = Rechazada,True
+123,ENV-0311,coma_decimal,area_finca_ha con coma decimal (texto),True
+125,ENV-0146,rendimiento_imposible,rendimiento > 4.000 kg/ha (probable cero de más),True
+128,ENV-0105,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+131,ENV-0017,gps_fuera_region,lat/lon invertidas,True
+133,ENV-0089,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+135,ENV-0103,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+136,ENV-0166,duracion_corta,duró 18 min (< 30),True
+138,ENV-0134,fecha_fuera_ventana,fecha 2027-01-15 fuera de 1 oct - 30 nov 2026,True
+139,ENV-0266,hora_fin_antes_inicio,hora_fin < hora_inicio,True
+143,ENV-0019,unidad_carga,producción en cargas (1 carga = 125 kg),True
+144,ENV-0373,rechazada_supervisor,estado_supervisor = Rechazada,True
+145,ENV-0021,fuera_de_muestra,productor P-NAR-8123 no está en la hoja muestra,True
+146,ENV-0056,unidad_arroba,"producción en arrobas (1 @ = 12,5 kg)",True
+147,ENV-0207,precio_por_carga,"precio registrado por carga, no por kg",True
+148,ENV-0345,codificacion_si_no,usa_pesticidas = '0',True
+149,ENV-0290,rendimiento_imposible,rendimiento > 4.000 kg/ha (probable cero de más),True
+151,ENV-0379,sin_consentimiento,consentimiento = No pero la encuesta tiene datos,True
+154,ENV-0098,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+155,ENV-0323,fuera_de_muestra,productor P-HUE-9863 no está en la hoja muestra,True
+156,ENV-0155,gps_fuera_region,"GPS en 0,0",True
+157,ENV-0123,coma_decimal,area_finca_ha con coma decimal (texto),True
+158,ENV-0114,unidad_arroba,"producción en arrobas (1 @ = 12,5 kg)",True
+159,ENV-0320,area_cafe_mayor_finca,area_cafe 4.1 > area_finca 2.0,True
+162,ENV-0332,sin_consentimiento,consentimiento = No pero la encuesta tiene datos,True
+163,ENV-0095,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+166,ENV-0246,menores_inconsistente,menores_trabajan_cosecha = Sí con menores_en_hogar = 0,True
+168,ENV-0092,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+169,ENV-0388,coma_decimal,area_finca_ha con coma decimal (texto),True
+172,ENV-0188,gps_fuera_region,punto fuera de la región (Bogotá),True
+174,ENV-0333,codificacion_si_no,usa_pesticidas = 'no',True
+175,ENV-0025,codificacion_si_no,usa_pesticidas = '1',True
+178,ENV-0127,area_cafe_mayor_finca,area_cafe 2.5 > area_finca 1.2,True
+180,ENV-0079,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+184,ENV-0213,precio_por_carga,"precio registrado por carga, no por kg",True
+185,ENV-0302,region_mal_escrita,'Huehuetenango ',True
+188,ENV-0062,rechazada_supervisor,estado_supervisor = Rechazada,True
+190,ENV-0094,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+192,ENV-0294,gps_fuera_region,punto fuera de la región (Bogotá),True
+194,ENV-0037,codificacion_si_no,usa_fertilizante = 'NO',True
+196,ENV-0161,sin_consentimiento,consentimiento = No pero la encuesta tiene datos,True
+199,ENV-0145,duracion_corta,duró 9 min (< 30),True
+201,ENV-0284,fuera_de_muestra,productor P-HUE-4439 no está en la hoja muestra,True
+207,ENV-0241,area_cafe_mayor_finca,area_cafe 4.7 > area_finca 1.6,True
+210,ENV-0177,region_mal_escrita,'Cuaca',True
+211,ENV-0129,hora_fin_antes_inicio,hora_fin < hora_inicio,True
+212,ENV-0144,coma_decimal,area_finca_ha con coma decimal (texto),True
+216,ENV-0307,duracion_corta,duró 23 min (< 30),True
+218,ENV-0173,unidad_carga,producción en cargas (1 carga = 125 kg),True
+223,ENV-0298,codificacion_si_no,usa_pesticidas = 'NO',True
+227,ENV-0065,fuera_de_muestra,productor P-NAR-9283 no está en la hoja muestra,True
+228,ENV-0083,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+233,ENV-0049,area_cafe_mayor_finca,area_cafe 6.1 > area_finca 2.5,True
+234,ENV-0209,region_mal_escrita,'Cuaca',True
+236,ENV-0032,codificacion_si_no,usa_pesticidas = 'si',True
+237,ENV-0002,coma_decimal,area_finca_ha con coma decimal (texto),True
+241,ENV-0372,valor_faltante,usa_pesticidas vacío,True
+242,ENV-0010,valor_faltante,precio_local_por_kg vacío,True
+243,ENV-0147,duplicado_exacto,copia exacta de la fila 229 (se conserva la primera),True
+245,ENV-0269,fuera_de_muestra,productor P-COP-6714 no está en la hoja muestra,True
+247,ENV-0096,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+249,ENV-0097,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+250,ENV-0395,id_duplicado_conflicto,fila original del id en conflicto,True
+251,ENV-0282,region_mal_escrita,'Huehuetenango ',True
+253,ENV-0381,rechazada_supervisor,estado_supervisor = Rechazada,True
+257,ENV-0046,unidad_arroba,"producción en arrobas (1 @ = 12,5 kg)",True
+258,ENV-0162,region_mal_escrita,'Cuaca',True
+261,ENV-0078,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+263,ENV-0064,rechazada_supervisor,estado_supervisor = Rechazada,True
+265,ENV-0187,edad_imposible,edad 7,True
+267,ENV-0200,rechazada_supervisor,estado_supervisor = Rechazada,True
+268,ENV-0368,id_duplicado_conflicto,fila original del id en conflicto,True
+273,ENV-0086,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+276,ENV-0327,valor_faltante,usa_fertilizante vacío,True
+277,ENV-0077,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+280,ENV-0088,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+281,ENV-0368,id_duplicado_conflicto,mismo survey_id con respuestas distintas,True
+282,ENV-0183,gps_fuera_region,lat/lon invertidas,True
+284,ENV-0050,produccion_negativa,produccion < 0,True
+294,ENV-0191,menores_inconsistente,menores_trabajan_cosecha = Sí con menores_en_hogar = 0,True
+295,ENV-0360,rechazada_supervisor,estado_supervisor = Rechazada,True
+296,ENV-0283,codificacion_si_no,usa_pesticidas = 'NO',True
+297,ENV-0030,edad_imposible,edad 205,True
+298,ENV-0170,duplicado_exacto,copia exacta de la fila 140 (se conserva la primera),True
+300,ENV-0101,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+301,ENV-0198,coma_decimal,area_finca_ha con coma decimal (texto),True
+302,ENV-0210,gps_fuera_region,"GPS en 0,0",True
+303,ENV-0136,menores_inconsistente,menores_trabajan_cosecha = Sí con menores_en_hogar = 0,True
+305,ENV-0257,duplicado_exacto,copia exacta de la fila 231 (se conserva la primera),True
+306,ENV-0199,fuera_de_muestra,productor P-CAU-4997 no está en la hoja muestra,True
+307,ENV-0167,coma_decimal,area_finca_ha con coma decimal (texto),True
+308,ENV-0314,duracion_corta,duró 14 min (< 30),True
+309,ENV-0137,edad_imposible,edad 132,True
+311,ENV-0132,region_mal_escrita,'Huila ',True
+314,ENV-0044,sin_consentimiento,consentimiento = No pero la encuesta tiene datos,True
+315,ENV-0055,codificacion_si_no,usa_pesticidas = 'no',True
+317,ENV-0300,region_mal_escrita,'Huehuetenango ',True
+318,ENV-0370,codificacion_si_no,usa_pesticidas = 'Si',True
+322,ENV-0310,region_mal_escrita,'Huehuetenango ',True
+325,ENV-0143,valor_faltante,precio_local_por_kg vacío,True
+326,ENV-0111,valor_faltante,area_finca_ha vacío,True
+327,ENV-0324,codificacion_si_no,usa_pesticidas = 'si',True
+330,ENV-0013,coma_decimal,area_finca_ha con coma decimal (texto),True
+331,ENV-0273,valor_faltante,usa_fertilizante vacío,True
+334,ENV-0348,duracion_corta,duró 15 min (< 30),True
+336,ENV-0022,gps_fuera_region,signo de latitud invertido,True
+337,ENV-0084,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+338,ENV-0131,codificacion_si_no,usa_fertilizante = '1',True
+341,ENV-0369,duplicado_exacto,copia exacta de la fila 129 (se conserva la primera),True
+342,ENV-0287,codificacion_si_no,usa_pesticidas = 'si',True
+345,ENV-0390,region_mal_escrita,'Cajamarka',True
+349,ENV-0297,duplicado_exacto,copia exacta de la fila 122 (se conserva la primera),True
+352,ENV-0248,menores_inconsistente,menores_trabajan_cosecha = Sí con menores_en_hogar = 0,True
+355,ENV-0318,rechazada_supervisor,estado_supervisor = Rechazada,True
+357,ENV-0234,produccion_negativa,produccion < 0,True
+358,ENV-0011,region_mal_escrita,'Narino',True
+360,ENV-0072,duracion_corta,duró 20 min (< 30),True
+361,ENV-0253,produccion_negativa,produccion < 0,True
+362,ENV-0093,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+363,ENV-0350,duracion_corta,duró 14 min (< 30),True
+365,ENV-0258,rechazada_supervisor,estado_supervisor = Rechazada,True
+366,ENV-0340,rechazada_supervisor,estado_supervisor = Rechazada,True
+367,ENV-0398,rendimiento_imposible,rendimiento > 4.000 kg/ha (probable cero de más),True
+371,ENV-0261,valor_faltante,usa_pesticidas vacío,True
+373,ENV-0202,fuera_de_muestra,productor P-CAU-3555 no está en la hoja muestra,True
+378,ENV-0113,precio_por_carga,"precio registrado por carga, no por kg",True
+381,ENV-0313,duracion_corta,duró 14 min (< 30),True
+383,ENV-0192,area_cafe_mayor_finca,area_cafe 3.0 > area_finca 2.0,True
+388,ENV-0312,valor_faltante,precio_local_por_kg vacío,True
+389,ENV-0076,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+390,ENV-0001,area_cafe_mayor_finca,area_cafe 8.0 > area_finca 5.4,True
+393,ENV-0168,valor_faltante,area_finca_ha vacío,True
+404,ENV-0104,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS",True
+406,ENV-0068,valor_faltante,area_finca_ha vacío,True
+407,ENV-0026,unidad_arroba,"producción en arrobas (1 @ = 12,5 kg)",True

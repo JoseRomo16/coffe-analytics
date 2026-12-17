@@ -1,0 +1,409 @@
+survey_id,enumerator_id,pais,region,fecha_encuesta,duracion_min,decision,excluida,motivo
+ENV-0221,ENU08,Honduras,Copán,2026-10-03,74.0,Válida,0,
+ENV-0296,ENU11,Guatemala,Huehuetenango,2026-11-06,51.0,Excluida,1,rechazada por supervisor
+ENV-0392,ENU13,Perú,Cajamarca,2026-10-02,70.0,Válida,0,
+ENV-0358,ENU12,Perú,Cajamarca,2026-11-21,58.0,Válida,0,
+ENV-0385,ENU13,Perú,Cajamarca,2026-10-16,68.0,Válida,0,
+ENV-0229,ENU08,Honduras,Copán,2026-10-03,55.0,Válida,0,
+ENV-0285,ENU10,Guatemala,Huehuetenango,2026-11-20,8.0,Excluida,1,duración < 30 min
+ENV-0309,ENU11,Guatemala,Huehuetenango,2026-10-28,55.0,Válida,0,
+ENV-0031,ENU02,Colombia,Nariño,2026-11-06,68.0,Válida,0,
+ENV-0337,ENU11,Guatemala,Huehuetenango,2026-11-16,58.0,Excluida,1,survey_id repetido con respuestas distintas
+ENV-0289,ENU11,Guatemala,Huehuetenango,2026-11-15,61.0,Válida,0,
+ENV-0112,ENU03,Colombia,Huila,2026-11-02,60.0,Válida,0,
+ENV-0175,ENU06,Colombia,Cauca,2026-11-16,60.0,Válida,0,
+ENV-0271,ENU08,Honduras,Copán,2026-11-17,59.0,Válida,0,
+ENV-0163,ENU06,Colombia,Cauca,2026-11-30,55.0,Válida,0,
+ENV-0091,ENU07,Colombia,Huila,2026-10-03,33.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0338,ENU11,Guatemala,Huehuetenango,2026-10-08,59.0,Válida,0,
+ENV-0061,ENU01,Colombia,Nariño,2026-10-05,69.0,Válida con observaciones,0,valor faltante en variable clave
+ENV-0375,ENU12,Perú,Cajamarca,2026-11-15,13.0,Excluida,1,duración < 30 min
+ENV-0242,ENU09,Honduras,Copán,2026-11-02,84.0,Válida,0,
+ENV-0262,ENU09,Honduras,Copán,2026-11-24,84.0,Válida,0,
+ENV-0308,ENU11,Guatemala,Huehuetenango,2026-10-12,61.0,Válida,0,
+ENV-0052,ENU01,Colombia,Nariño,2026-10-02,44.0,Válida,0,
+ENV-0336,ENU11,Guatemala,Huehuetenango,2026-10-06,45.0,Válida,0,
+ENV-0354,ENU12,Perú,Cajamarca,2026-10-04,64.0,Válida,0,
+ENV-0130,ENU03,Colombia,Huila,2026-10-21,55.0,Válida,0,
+ENV-0156,ENU06,Colombia,Cauca,2026-10-17,78.0,Válida,0,
+ENV-0090,ENU07,Colombia,Huila,2026-10-05,34.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0027,ENU01,Colombia,Nariño,2026-10-10,61.0,Válida,0,
+ENV-0270,ENU09,Honduras,Copán,2026-11-30,42.0,Válida con observaciones,0,valor faltante en variable clave
+ENV-0081,ENU07,Colombia,Huila,2026-11-04,35.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0121,ENU04,Colombia,Huila,2026-10-28,68.0,Excluida,1,rechazada por supervisor
+ENV-0400,ENU13,Perú,Cajamarca,2026-12-24,54.0,Excluida,1,fecha fuera del operativo
+ENV-0321,ENU10,Guatemala,Huehuetenango,2026-10-03,59.0,Válida,0,
+ENV-0015,ENU02,Colombia,Nariño,2026-11-15,64.0,Válida,0,
+ENV-0141,ENU03,Colombia,Huila,2026-10-10,44.0,Válida,0,
+ENV-0337,ENU11,Guatemala,Huehuetenango,2026-11-16,58.0,Excluida,1,survey_id repetido con respuestas distintas
+ENV-0066,ENU01,Colombia,Nariño,2026-11-13,49.0,Válida,0,
+ENV-0240,ENU09,Honduras,Copán,2026-11-23,57.0,Válida,0,
+ENV-0281,ENU10,Guatemala,Huehuetenango,2026-11-11,51.0,Válida,0,
+ENV-0342,ENU12,Perú,Cajamarca,2026-10-08,41.0,Válida,0,
+ENV-0149,ENU03,Colombia,Huila,2026-10-13,61.0,Válida,0,
+ENV-0301,ENU10,Guatemala,Huehuetenango,2026-10-18,57.0,Válida,0,
+ENV-0194,ENU05,Colombia,Cauca,2026-11-15,72.0,Válida,0,
+ENV-0165,ENU05,Colombia,Cauca,2026-11-02,75.0,Válida,0,
+ENV-0115,ENU04,Colombia,Huila,2026-11-16,47.0,Válida,0,
+ENV-0053,ENU02,Colombia,Nariño,2026-10-18,71.0,Válida,0,
+ENV-0245,ENU08,Honduras,Copán,2026-10-30,59.0,Válida,0,
+ENV-0371,ENU12,Perú,Cajamarca,2026-11-07,57.0,Válida,0,
+ENV-0057,ENU02,Colombia,Nariño,2026-09-12,50.0,Excluida,1,fecha fuera del operativo
+ENV-0365,ENU12,Perú,Cajamarca,2026-11-07,43.0,Válida,0,
+ENV-0029,ENU02,Colombia,Nariño,2026-10-16,57.0,Válida,0,
+ENV-0042,ENU02,Colombia,Nariño,2026-10-19,42.0,Excluida,1,productor fuera de la muestra de su región
+ENV-0004,ENU01,Colombia,Nariño,2026-10-29,58.0,Válida,0,
+ENV-0023,ENU02,Colombia,Nariño,2026-11-28,82.0,Válida,0,
+ENV-0259,ENU08,Honduras,Copán,2026-11-03,65.0,Válida,0,
+ENV-0279,ENU09,Honduras,Copán,2026-10-07,64.0,Válida,0,
+ENV-0160,ENU06,Colombia,Cauca,2026-11-27,64.0,Válida,0,
+ENV-0223,ENU08,Honduras,Copán,2026-10-31,57.0,Válida,0,
+ENV-0232,ENU08,Honduras,Copán,2026-10-04,53.0,Válida,0,
+ENV-0058,ENU01,Colombia,Nariño,2026-11-23,64.0,Válida,0,
+ENV-0110,ENU04,Colombia,Huila,2026-10-01,55.0,Válida,0,
+ENV-0119,ENU04,Colombia,Huila,2026-10-28,52.0,Válida,0,
+ENV-0182,ENU05,Colombia,Cauca,2026-11-05,76.0,Válida,0,
+ENV-0374,ENU13,Perú,Cajamarca,2026-10-31,82.0,Válida,0,
+ENV-0238,ENU09,Honduras,Copán,2026-11-02,78.0,Válida con observaciones,0,área de café > área de finca
+ENV-0164,ENU05,Colombia,Cauca,2026-10-29,72.0,Válida,0,
+ENV-0133,ENU03,Colombia,Huila,2026-10-20,54.0,Válida,0,
+ENV-0382,ENU13,Perú,Cajamarca,2026-10-19,59.0,Válida,0,
+ENV-0254,ENU09,Honduras,Copán,2026-10-30,50.0,Válida,0,
+ENV-0236,ENU08,Honduras,Copán,2026-11-06,69.0,Válida con observaciones,0,valor faltante en variable clave
+ENV-0217,ENU05,Colombia,Cauca,2026-10-25,69.0,Válida con observaciones,0,valor faltante en variable clave
+ENV-0171,ENU05,Colombia,Cauca,2026-10-05,53.0,Válida,0,
+ENV-0148,ENU04,Colombia,Huila,2026-10-14,73.0,Válida,0,
+ENV-0174,ENU06,Colombia,Cauca,2026-10-23,46.0,Válida,0,
+ENV-0239,ENU08,Honduras,Copán,2026-11-24,53.0,Válida,0,
+ENV-0151,ENU03,Colombia,Huila,2026-11-12,57.0,Válida,0,
+ENV-0139,ENU03,Colombia,Huila,2026-11-09,72.0,Válida,0,
+ENV-0060,ENU01,Colombia,Nariño,2026-11-27,63.0,Válida,0,
+ENV-0140,ENU03,Colombia,Huila,2026-10-18,76.0,Válida con observaciones,0,área de café > área de finca
+ENV-0075,ENU01,Colombia,Nariño,2026-10-31,62.0,Válida,0,
+ENV-0080,ENU07,Colombia,Huila,2026-10-11,32.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0353,ENU12,Perú,Cajamarca,2026-10-21,41.0,Válida,0,
+ENV-0102,ENU07,Colombia,Huila,2026-11-11,34.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0082,ENU07,Colombia,Huila,2026-11-05,34.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0051,ENU02,Colombia,Nariño,2026-10-09,45.0,Válida,0,
+ENV-0315,ENU10,Guatemala,Huehuetenango,2026-10-06,52.0,Válida,0,
+ENV-0116,ENU03,Colombia,Huila,2026-11-13,73.0,Válida,0,
+ENV-0397,ENU12,Perú,Cajamarca,2026-11-14,77.0,Válida,0,
+ENV-0218,ENU05,Colombia,Cauca,2026-11-11,51.0,Válida,0,
+ENV-0228,ENU09,Honduras,Copán,2026-11-21,69.0,Válida,0,
+ENV-0054,ENU01,Colombia,Nariño,2026-11-11,41.0,Válida,0,
+ENV-0359,ENU12,Perú,Cajamarca,2026-10-30,63.0,Válida,0,
+ENV-0275,ENU08,Honduras,Copán,2026-10-19,50.0,Válida,0,
+ENV-0366,ENU13,Perú,Cajamarca,2026-11-08,71.0,Válida,0,
+ENV-0208,ENU06,Colombia,Cauca,2026-11-22,60.0,Válida,0,
+ENV-0099,ENU07,Colombia,Huila,2026-11-27,34.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0178,ENU05,Colombia,Cauca,2026-10-31,43.0,Válida,0,
+ENV-0395,ENU12,Perú,Cajamarca,2026-11-20,66.0,Excluida,1,survey_id repetido con respuestas distintas
+ENV-0067,ENU01,Colombia,Nariño,2026-10-13,65.0,Válida,0,
+ENV-0396,ENU13,Perú,Cajamarca,2026-11-23,54.0,Válida,0,
+ENV-0255,ENU09,Honduras,Copán,2026-10-30,70.0,Válida,0,
+ENV-0364,ENU12,Perú,Cajamarca,2026-11-14,60.0,Válida,0,
+ENV-0389,ENU12,Perú,Cajamarca,2026-11-20,67.0,Válida,0,
+ENV-0085,ENU07,Colombia,Huila,2026-11-21,35.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0334,ENU11,Guatemala,Huehuetenango,2026-10-31,85.0,Válida,0,
+ENV-0335,ENU11,Guatemala,Huehuetenango,2026-10-30,80.0,Válida,0,
+ENV-0100,ENU07,Colombia,Huila,2026-10-02,33.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0033,ENU01,Colombia,Nariño,2026-11-12,73.0,Válida,0,
+ENV-0211,ENU05,Colombia,Cauca,2026-10-06,40.0,Válida,0,
+ENV-0016,ENU01,Colombia,Nariño,2026-11-04,61.0,Válida,0,
+ENV-0322,ENU11,Guatemala,Huehuetenango,2026-10-07,64.0,Válida,0,
+ENV-0362,ENU13,Perú,Cajamarca,2026-11-29,58.0,Válida,0,
+ENV-0205,ENU06,Colombia,Cauca,2026-10-04,53.0,Válida,0,
+ENV-0293,ENU10,Guatemala,Huehuetenango,2026-11-28,53.0,Válida,0,
+ENV-0087,ENU07,Colombia,Huila,2026-10-17,35.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0038,ENU02,Colombia,Nariño,2026-10-07,59.0,Excluida,1,rechazada por supervisor
+ENV-0003,ENU02,Colombia,Nariño,2026-10-10,67.0,Válida,0,
+ENV-0063,ENU01,Colombia,Nariño,2026-11-08,72.0,Válida,0,
+ENV-0201,ENU05,Colombia,Cauca,2026-10-25,73.0,Válida,0,
+ENV-0297,ENU11,Guatemala,Huehuetenango,2026-11-10,81.0,Válida,0,
+ENV-0311,ENU11,Guatemala,Huehuetenango,2026-11-27,67.0,Válida,0,
+ENV-0158,ENU06,Colombia,Cauca,2026-10-07,46.0,Válida,0,
+ENV-0146,ENU03,Colombia,Huila,2026-10-29,40.0,Válida con observaciones,0,rendimiento > 4.000 kg/ha
+ENV-0074,ENU01,Colombia,Nariño,2026-11-02,67.0,Válida,0,
+ENV-0189,ENU05,Colombia,Cauca,2026-11-30,66.0,Válida,0,
+ENV-0105,ENU07,Colombia,Huila,2026-11-05,32.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0369,ENU13,Perú,Cajamarca,2026-11-24,63.0,Válida,0,
+ENV-0243,ENU08,Honduras,Copán,2026-10-13,60.0,Válida,0,
+ENV-0017,ENU02,Colombia,Nariño,2026-11-30,45.0,Válida con observaciones,0,GPS fuera de la caja de la región
+ENV-0306,ENU11,Guatemala,Huehuetenango,2026-10-19,68.0,Válida,0,
+ENV-0089,ENU07,Colombia,Huila,2026-11-09,33.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0355,ENU13,Perú,Cajamarca,2026-10-20,76.0,Válida,0,
+ENV-0103,ENU07,Colombia,Huila,2026-10-02,33.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0166,ENU05,Colombia,Cauca,2026-11-15,18.0,Excluida,1,duración < 30 min
+ENV-0071,ENU02,Colombia,Nariño,2026-10-30,80.0,Válida,0,
+ENV-0134,ENU04,Colombia,Huila,2027-01-15,66.0,Excluida,1,fecha fuera del operativo
+ENV-0266,ENU09,Honduras,Copán,2026-10-26,-40.0,Excluida,1,hora de fin antes del inicio
+ENV-0170,ENU05,Colombia,Cauca,2026-11-15,46.0,Válida,0,
+ENV-0142,ENU03,Colombia,Huila,2026-10-13,68.0,Válida,0,
+ENV-0268,ENU09,Honduras,Copán,2026-10-14,46.0,Válida,0,
+ENV-0019,ENU02,Colombia,Nariño,2026-10-29,70.0,Válida,0,
+ENV-0373,ENU12,Perú,Cajamarca,2026-11-28,60.0,Excluida,1,rechazada por supervisor
+ENV-0021,ENU01,Colombia,Nariño,2026-11-07,55.0,Excluida,1,productor fuera de la muestra de su región
+ENV-0056,ENU01,Colombia,Nariño,2026-11-22,70.0,Válida,0,
+ENV-0207,ENU06,Colombia,Cauca,2026-10-17,75.0,Válida,0,
+ENV-0345,ENU13,Perú,Cajamarca,2026-10-28,62.0,Válida,0,
+ENV-0290,ENU10,Guatemala,Huehuetenango,2026-11-30,46.0,Válida con observaciones,0,rendimiento > 4.000 kg/ha
+ENV-0247,ENU09,Honduras,Copán,2026-10-01,76.0,Válida,0,
+ENV-0379,ENU12,Perú,Cajamarca,2026-10-30,62.0,Excluida,1,sin consentimiento
+ENV-0339,ENU11,Guatemala,Huehuetenango,2026-11-01,66.0,Válida,0,
+ENV-0394,ENU13,Perú,Cajamarca,2026-11-02,90.0,Válida,0,
+ENV-0098,ENU07,Colombia,Huila,2026-11-15,35.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0323,ENU10,Guatemala,Huehuetenango,2026-11-10,67.0,Excluida,1,productor fuera de la muestra de su región
+ENV-0155,ENU04,Colombia,Huila,2026-10-31,66.0,Válida con observaciones,0,GPS fuera de la caja de la región
+ENV-0123,ENU04,Colombia,Huila,2026-11-26,50.0,Válida,0,
+ENV-0114,ENU04,Colombia,Huila,2026-11-21,53.0,Válida,0,
+ENV-0320,ENU11,Guatemala,Huehuetenango,2026-11-22,76.0,Válida con observaciones,0,área de café > área de finca
+ENV-0267,ENU09,Honduras,Copán,2026-11-27,48.0,Válida,0,
+ENV-0109,ENU04,Colombia,Huila,2026-11-27,60.0,Válida,0,
+ENV-0332,ENU11,Guatemala,Huehuetenango,2026-10-21,69.0,Excluida,1,sin consentimiento
+ENV-0095,ENU07,Colombia,Huila,2026-11-08,33.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0264,ENU08,Honduras,Copán,2026-10-08,62.0,Válida,0,
+ENV-0126,ENU04,Colombia,Huila,2026-10-24,60.0,Válida,0,
+ENV-0246,ENU09,Honduras,Copán,2026-11-11,58.0,Válida con observaciones,0,menores en cosecha pero 0 menores en hogar
+ENV-0391,ENU13,Perú,Cajamarca,2026-11-15,62.0,Válida,0,
+ENV-0092,ENU07,Colombia,Huila,2026-10-20,35.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0388,ENU13,Perú,Cajamarca,2026-10-04,64.0,Válida,0,
+ENV-0343,ENU12,Perú,Cajamarca,2026-10-28,44.0,Válida,0,
+ENV-0195,ENU06,Colombia,Cauca,2026-10-01,85.0,Válida,0,
+ENV-0188,ENU05,Colombia,Cauca,2026-11-09,74.0,Válida con observaciones,0,GPS fuera de la caja de la región
+ENV-0244,ENU09,Honduras,Copán,2026-11-20,69.0,Válida,0,
+ENV-0333,ENU11,Guatemala,Huehuetenango,2026-11-17,56.0,Válida,0,
+ENV-0025,ENU01,Colombia,Nariño,2026-10-13,78.0,Válida,0,
+ENV-0260,ENU08,Honduras,Copán,2026-11-07,62.0,Válida,0,
+ENV-0250,ENU08,Honduras,Copán,2026-11-06,64.0,Válida,0,
+ENV-0127,ENU04,Colombia,Huila,2026-11-09,53.0,Válida con observaciones,0,área de café > área de finca
+ENV-0331,ENU10,Guatemala,Huehuetenango,2026-11-28,73.0,Válida,0,
+ENV-0079,ENU07,Colombia,Huila,2026-10-15,34.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0203,ENU06,Colombia,Cauca,2026-11-02,50.0,Válida,0,
+ENV-0179,ENU05,Colombia,Cauca,2026-10-01,53.0,Válida,0,
+ENV-0224,ENU08,Honduras,Copán,2026-11-08,40.0,Válida,0,
+ENV-0213,ENU05,Colombia,Cauca,2026-11-09,60.0,Válida,0,
+ENV-0302,ENU10,Guatemala,Huehuetenango,2026-11-09,70.0,Válida,0,
+ENV-0222,ENU09,Honduras,Copán,2026-11-21,70.0,Válida,0,
+ENV-0341,ENU12,Perú,Cajamarca,2026-10-30,72.0,Válida,0,
+ENV-0062,ENU01,Colombia,Nariño,2026-11-16,70.0,Excluida,1,rechazada por supervisor
+ENV-0295,ENU11,Guatemala,Huehuetenango,2026-10-21,73.0,Válida,0,
+ENV-0094,ENU07,Colombia,Huila,2026-10-12,33.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0328,ENU11,Guatemala,Huehuetenango,2026-11-01,56.0,Válida,0,
+ENV-0294,ENU10,Guatemala,Huehuetenango,2026-10-06,62.0,Válida con observaciones,0,GPS fuera de la caja de la región
+ENV-0070,ENU01,Colombia,Nariño,2026-11-25,78.0,Válida,0,
+ENV-0037,ENU02,Colombia,Nariño,2026-10-15,48.0,Válida,0,
+ENV-0041,ENU01,Colombia,Nariño,2026-11-07,75.0,Válida,0,
+ENV-0161,ENU05,Colombia,Cauca,2026-10-03,77.0,Excluida,1,sin consentimiento
+ENV-0288,ENU11,Guatemala,Huehuetenango,2026-10-13,56.0,Válida,0,
+ENV-0012,ENU02,Colombia,Nariño,2026-10-26,75.0,Válida,0,
+ENV-0145,ENU04,Colombia,Huila,2026-11-27,9.0,Excluida,1,duración < 30 min
+ENV-0278,ENU08,Honduras,Copán,2026-10-26,54.0,Válida,0,
+ENV-0284,ENU10,Guatemala,Huehuetenango,2026-11-05,90.0,Excluida,1,productor fuera de la muestra de su región
+ENV-0237,ENU08,Honduras,Copán,2026-11-14,75.0,Válida,0,
+ENV-0128,ENU04,Colombia,Huila,2026-10-22,77.0,Válida,0,
+ENV-0233,ENU09,Honduras,Copán,2026-10-02,72.0,Válida,0,
+ENV-0185,ENU05,Colombia,Cauca,2026-11-11,49.0,Válida,0,
+ENV-0047,ENU01,Colombia,Nariño,2026-11-09,62.0,Válida,0,
+ENV-0241,ENU09,Honduras,Copán,2026-10-07,73.0,Válida con observaciones,0,área de café > área de finca
+ENV-0303,ENU10,Guatemala,Huehuetenango,2026-11-02,74.0,Válida,0,
+ENV-0363,ENU12,Perú,Cajamarca,2026-11-20,82.0,Válida,0,
+ENV-0177,ENU06,Colombia,Cauca,2026-10-05,55.0,Válida,0,
+ENV-0129,ENU03,Colombia,Huila,2026-10-23,-40.0,Excluida,1,hora de fin antes del inicio
+ENV-0144,ENU04,Colombia,Huila,2026-10-11,72.0,Válida,0,
+ENV-0008,ENU02,Colombia,Nariño,2026-10-05,70.0,Válida,0,
+ENV-0352,ENU13,Perú,Cajamarca,2026-11-07,78.0,Válida,0,
+ENV-0249,ENU09,Honduras,Copán,2026-11-29,72.0,Válida,0,
+ENV-0307,ENU10,Guatemala,Huehuetenango,2026-10-28,23.0,Excluida,1,duración < 30 min
+ENV-0180,ENU06,Colombia,Cauca,2026-11-01,70.0,Válida,0,
+ENV-0173,ENU06,Colombia,Cauca,2026-11-17,65.0,Válida,0,
+ENV-0299,ENU11,Guatemala,Huehuetenango,2026-11-07,60.0,Válida,0,
+ENV-0009,ENU02,Colombia,Nariño,2026-10-06,40.0,Válida,0,
+ENV-0157,ENU06,Colombia,Cauca,2026-10-29,54.0,Válida,0,
+ENV-0028,ENU01,Colombia,Nariño,2026-10-01,51.0,Válida,0,
+ENV-0298,ENU11,Guatemala,Huehuetenango,2026-11-03,44.0,Válida,0,
+ENV-0357,ENU12,Perú,Cajamarca,2026-11-27,61.0,Válida,0,
+ENV-0059,ENU01,Colombia,Nariño,2026-11-28,46.0,Válida,0,
+ENV-0206,ENU05,Colombia,Cauca,2026-10-15,56.0,Válida,0,
+ENV-0065,ENU01,Colombia,Nariño,2026-11-25,43.0,Excluida,1,productor fuera de la muestra de su región
+ENV-0083,ENU07,Colombia,Huila,2026-11-08,35.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0147,ENU04,Colombia,Huila,2026-11-17,50.0,Válida,0,
+ENV-0214,ENU05,Colombia,Cauca,2026-11-10,72.0,Válida,0,
+ENV-0257,ENU09,Honduras,Copán,2026-10-13,64.0,Válida,0,
+ENV-0154,ENU04,Colombia,Huila,2026-11-24,71.0,Válida,0,
+ENV-0049,ENU01,Colombia,Nariño,2026-11-10,53.0,Válida con observaciones,0,área de café > área de finca
+ENV-0209,ENU06,Colombia,Cauca,2026-11-04,65.0,Válida,0,
+ENV-0376,ENU12,Perú,Cajamarca,2026-10-05,68.0,Válida,0,
+ENV-0032,ENU01,Colombia,Nariño,2026-11-25,54.0,Válida,0,
+ENV-0002,ENU02,Colombia,Nariño,2026-11-13,64.0,Válida,0,
+ENV-0172,ENU05,Colombia,Cauca,2026-10-04,61.0,Válida,0,
+ENV-0265,ENU09,Honduras,Copán,2026-11-08,64.0,Válida,0,
+ENV-0014,ENU01,Colombia,Nariño,2026-10-08,66.0,Válida,0,
+ENV-0372,ENU13,Perú,Cajamarca,2026-10-16,82.0,Válida con observaciones,0,valor faltante en variable clave
+ENV-0010,ENU02,Colombia,Nariño,2026-10-18,51.0,Válida con observaciones,0,valor faltante en variable clave
+ENV-0147,ENU04,Colombia,Huila,2026-11-17,50.0,Excluida,1,duplicado exacto
+ENV-0274,ENU09,Honduras,Copán,2026-10-21,63.0,Válida,0,
+ENV-0269,ENU08,Honduras,Copán,2026-11-17,58.0,Excluida,1,productor fuera de la muestra de su región
+ENV-0377,ENU13,Perú,Cajamarca,2026-11-13,40.0,Válida,0,
+ENV-0096,ENU07,Colombia,Huila,2026-11-23,32.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0035,ENU01,Colombia,Nariño,2026-10-18,68.0,Válida,0,
+ENV-0097,ENU07,Colombia,Huila,2026-10-06,33.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0395,ENU12,Perú,Cajamarca,2026-11-20,66.0,Excluida,1,survey_id repetido con respuestas distintas
+ENV-0282,ENU10,Guatemala,Huehuetenango,2026-11-16,84.0,Válida,0,
+ENV-0256,ENU08,Honduras,Copán,2026-10-01,73.0,Válida,0,
+ENV-0381,ENU12,Perú,Cajamarca,2026-11-03,60.0,Excluida,1,rechazada por supervisor
+ENV-0347,ENU13,Perú,Cajamarca,2026-10-27,48.0,Válida,0,
+ENV-0117,ENU04,Colombia,Huila,2026-11-05,51.0,Válida,0,
+ENV-0169,ENU05,Colombia,Cauca,2026-11-29,40.0,Válida,0,
+ENV-0046,ENU02,Colombia,Nariño,2026-11-28,74.0,Válida,0,
+ENV-0162,ENU05,Colombia,Cauca,2026-10-03,61.0,Válida,0,
+ENV-0387,ENU12,Perú,Cajamarca,2026-11-12,82.0,Válida,0,
+ENV-0118,ENU03,Colombia,Huila,2026-10-21,63.0,Válida,0,
+ENV-0078,ENU07,Colombia,Huila,2026-11-02,35.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0319,ENU11,Guatemala,Huehuetenango,2026-11-27,51.0,Válida,0,
+ENV-0064,ENU01,Colombia,Nariño,2026-10-15,53.0,Excluida,1,rechazada por supervisor
+ENV-0231,ENU08,Honduras,Copán,2026-10-12,81.0,Válida,0,
+ENV-0187,ENU06,Colombia,Cauca,2026-11-01,65.0,Válida con observaciones,0,edad fuera de 15-100
+ENV-0272,ENU08,Honduras,Copán,2026-10-29,63.0,Válida,0,
+ENV-0200,ENU05,Colombia,Cauca,2026-11-15,66.0,Excluida,1,rechazada por supervisor
+ENV-0368,ENU13,Perú,Cajamarca,2026-10-22,72.0,Excluida,1,survey_id repetido con respuestas distintas
+ENV-0122,ENU04,Colombia,Huila,2026-10-10,40.0,Válida,0,
+ENV-0378,ENU13,Perú,Cajamarca,2026-10-21,41.0,Válida,0,
+ENV-0351,ENU12,Perú,Cajamarca,2026-11-10,82.0,Válida,0,
+ENV-0159,ENU05,Colombia,Cauca,2026-10-01,56.0,Válida,0,
+ENV-0086,ENU07,Colombia,Huila,2026-10-03,33.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0226,ENU08,Honduras,Copán,2026-11-17,53.0,Válida,0,
+ENV-0263,ENU08,Honduras,Copán,2026-11-18,50.0,Válida,0,
+ENV-0327,ENU10,Guatemala,Huehuetenango,2026-10-18,64.0,Válida con observaciones,0,valor faltante en variable clave
+ENV-0077,ENU07,Colombia,Huila,2026-11-16,34.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0317,ENU10,Guatemala,Huehuetenango,2026-10-25,64.0,Válida,0,
+ENV-0304,ENU10,Guatemala,Huehuetenango,2026-10-26,55.0,Válida,0,
+ENV-0088,ENU07,Colombia,Huila,2026-11-07,34.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0368,ENU13,Perú,Cajamarca,2026-10-22,72.0,Excluida,1,survey_id repetido con respuestas distintas
+ENV-0183,ENU06,Colombia,Cauca,2026-10-15,48.0,Válida con observaciones,0,GPS fuera de la caja de la región
+ENV-0106,ENU03,Colombia,Huila,2026-11-04,58.0,Válida,0,
+ENV-0050,ENU01,Colombia,Nariño,2026-10-25,52.0,Válida con observaciones,0,producción negativa
+ENV-0006,ENU02,Colombia,Nariño,2026-11-09,65.0,Válida,0,
+ENV-0018,ENU02,Colombia,Nariño,2026-10-14,68.0,Válida,0,
+ENV-0235,ENU08,Honduras,Copán,2026-10-28,66.0,Válida,0,
+ENV-0325,ENU11,Guatemala,Huehuetenango,2026-10-17,57.0,Válida,0,
+ENV-0107,ENU03,Colombia,Huila,2026-11-29,94.0,Válida,0,
+ENV-0135,ENU04,Colombia,Huila,2026-10-21,62.0,Válida,0,
+ENV-0329,ENU10,Guatemala,Huehuetenango,2026-11-08,40.0,Válida,0,
+ENV-0227,ENU08,Honduras,Copán,2026-11-20,45.0,Válida,0,
+ENV-0215,ENU06,Colombia,Cauca,2026-11-10,40.0,Válida,0,
+ENV-0191,ENU05,Colombia,Cauca,2026-10-12,40.0,Válida con observaciones,0,menores en cosecha pero 0 menores en hogar
+ENV-0360,ENU13,Perú,Cajamarca,2026-11-27,51.0,Excluida,1,rechazada por supervisor
+ENV-0283,ENU10,Guatemala,Huehuetenango,2026-11-14,62.0,Válida,0,
+ENV-0030,ENU02,Colombia,Nariño,2026-10-28,43.0,Válida con observaciones,0,edad fuera de 15-100
+ENV-0170,ENU05,Colombia,Cauca,2026-11-15,46.0,Excluida,1,duplicado exacto
+ENV-0181,ENU05,Colombia,Cauca,2026-11-19,51.0,Válida,0,
+ENV-0101,ENU07,Colombia,Huila,2026-11-29,34.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0198,ENU05,Colombia,Cauca,2026-10-03,66.0,Válida,0,
+ENV-0210,ENU05,Colombia,Cauca,2026-10-07,63.0,Válida con observaciones,0,GPS fuera de la caja de la región
+ENV-0136,ENU04,Colombia,Huila,2026-10-07,65.0,Válida con observaciones,0,menores en cosecha pero 0 menores en hogar
+ENV-0383,ENU13,Perú,Cajamarca,2026-11-16,69.0,Válida,0,
+ENV-0257,ENU09,Honduras,Copán,2026-10-13,64.0,Excluida,1,duplicado exacto
+ENV-0199,ENU05,Colombia,Cauca,2026-11-06,62.0,Excluida,1,productor fuera de la muestra de su región
+ENV-0167,ENU06,Colombia,Cauca,2026-10-26,75.0,Válida,0,
+ENV-0314,ENU10,Guatemala,Huehuetenango,2026-10-12,14.0,Excluida,1,duración < 30 min
+ENV-0137,ENU03,Colombia,Huila,2026-10-30,43.0,Válida con observaciones,0,edad fuera de 15-100
+ENV-0286,ENU11,Guatemala,Huehuetenango,2026-10-12,66.0,Válida,0,
+ENV-0132,ENU04,Colombia,Huila,2026-11-21,66.0,Válida,0,
+ENV-0040,ENU01,Colombia,Nariño,2026-11-07,60.0,Válida,0,
+ENV-0216,ENU05,Colombia,Cauca,2026-11-10,55.0,Válida,0,
+ENV-0044,ENU02,Colombia,Nariño,2026-11-10,68.0,Excluida,1,sin consentimiento
+ENV-0055,ENU01,Colombia,Nariño,2026-11-22,72.0,Válida,0,
+ENV-0386,ENU13,Perú,Cajamarca,2026-11-04,77.0,Válida,0,
+ENV-0300,ENU11,Guatemala,Huehuetenango,2026-11-24,55.0,Válida,0,
+ENV-0370,ENU12,Perú,Cajamarca,2026-10-10,69.0,Válida,0,
+ENV-0305,ENU11,Guatemala,Huehuetenango,2026-11-26,78.0,Válida,0,
+ENV-0036,ENU01,Colombia,Nariño,2026-10-28,56.0,Válida,0,
+ENV-0316,ENU11,Guatemala,Huehuetenango,2026-10-10,87.0,Válida,0,
+ENV-0310,ENU11,Guatemala,Huehuetenango,2026-10-07,62.0,Válida,0,
+ENV-0277,ENU09,Honduras,Copán,2026-11-15,74.0,Válida,0,
+ENV-0125,ENU03,Colombia,Huila,2026-11-01,52.0,Válida,0,
+ENV-0143,ENU03,Colombia,Huila,2026-11-19,57.0,Válida con observaciones,0,valor faltante en variable clave
+ENV-0111,ENU03,Colombia,Huila,2026-10-19,78.0,Válida con observaciones,0,valor faltante en variable clave
+ENV-0324,ENU10,Guatemala,Huehuetenango,2026-10-06,67.0,Válida,0,
+ENV-0356,ENU13,Perú,Cajamarca,2026-11-22,75.0,Válida,0,
+ENV-0108,ENU03,Colombia,Huila,2026-11-09,54.0,Válida,0,
+ENV-0013,ENU01,Colombia,Nariño,2026-10-06,57.0,Válida,0,
+ENV-0273,ENU09,Honduras,Copán,2026-11-29,56.0,Válida con observaciones,0,valor faltante en variable clave
+ENV-0048,ENU01,Colombia,Nariño,2026-11-24,52.0,Válida,0,
+ENV-0204,ENU06,Colombia,Cauca,2026-11-10,64.0,Válida,0,
+ENV-0348,ENU13,Perú,Cajamarca,2026-11-08,15.0,Excluida,1,duración < 30 min
+ENV-0120,ENU03,Colombia,Huila,2026-10-28,73.0,Válida,0,
+ENV-0022,ENU01,Colombia,Nariño,2026-11-19,82.0,Válida con observaciones,0,GPS fuera de la caja de la región
+ENV-0084,ENU07,Colombia,Huila,2026-10-04,33.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0131,ENU03,Colombia,Huila,2026-10-27,43.0,Válida,0,
+ENV-0330,ENU11,Guatemala,Huehuetenango,2026-11-24,42.0,Válida,0,
+ENV-0230,ENU08,Honduras,Copán,2026-10-09,71.0,Válida,0,
+ENV-0369,ENU13,Perú,Cajamarca,2026-11-24,63.0,Excluida,1,duplicado exacto
+ENV-0287,ENU10,Guatemala,Huehuetenango,2026-11-25,61.0,Válida,0,
+ENV-0124,ENU03,Colombia,Huila,2026-10-18,50.0,Válida,0,
+ENV-0034,ENU01,Colombia,Nariño,2026-10-01,51.0,Válida,0,
+ENV-0390,ENU12,Perú,Cajamarca,2026-10-04,60.0,Válida,0,
+ENV-0005,ENU01,Colombia,Nariño,2026-11-11,75.0,Válida,0,
+ENV-0020,ENU01,Colombia,Nariño,2026-11-17,40.0,Válida,0,
+ENV-0220,ENU06,Colombia,Cauca,2026-11-06,85.0,Válida,0,
+ENV-0297,ENU11,Guatemala,Huehuetenango,2026-11-10,81.0,Excluida,1,duplicado exacto
+ENV-0150,ENU03,Colombia,Huila,2026-11-09,64.0,Válida,0,
+ENV-0225,ENU09,Honduras,Copán,2026-11-27,63.0,Válida,0,
+ENV-0248,ENU08,Honduras,Copán,2026-10-04,65.0,Válida con observaciones,0,menores en cosecha pero 0 menores en hogar
+ENV-0361,ENU12,Perú,Cajamarca,2026-10-18,60.0,Válida,0,
+ENV-0152,ENU03,Colombia,Huila,2026-10-23,63.0,Válida,0,
+ENV-0318,ENU10,Guatemala,Huehuetenango,2026-11-29,57.0,Excluida,1,rechazada por supervisor
+ENV-0292,ENU10,Guatemala,Huehuetenango,2026-11-20,44.0,Válida,0,
+ENV-0234,ENU09,Honduras,Copán,2026-11-28,71.0,Válida con observaciones,0,producción negativa
+ENV-0011,ENU02,Colombia,Nariño,2026-10-05,59.0,Válida,0,
+ENV-0280,ENU08,Honduras,Copán,2026-11-24,49.0,Válida,0,
+ENV-0072,ENU02,Colombia,Nariño,2026-11-17,20.0,Excluida,1,duración < 30 min
+ENV-0253,ENU08,Honduras,Copán,2026-10-02,68.0,Válida con observaciones,0,producción negativa
+ENV-0093,ENU07,Colombia,Huila,2026-11-14,33.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0350,ENU12,Perú,Cajamarca,2026-11-06,14.0,Excluida,1,duración < 30 min
+ENV-0193,ENU06,Colombia,Cauca,2026-11-30,64.0,Válida,0,
+ENV-0258,ENU08,Honduras,Copán,2026-11-03,58.0,Excluida,1,rechazada por supervisor
+ENV-0340,ENU10,Guatemala,Huehuetenango,2026-11-02,60.0,Excluida,1,rechazada por supervisor
+ENV-0398,ENU13,Perú,Cajamarca,2026-11-28,47.0,Válida con observaciones,0,rendimiento > 4.000 kg/ha
+ENV-0196,ENU06,Colombia,Cauca,2026-10-27,50.0,Válida,0,
+ENV-0344,ENU12,Perú,Cajamarca,2026-10-28,73.0,Válida,0,
+ENV-0138,ENU04,Colombia,Huila,2026-10-20,74.0,Válida,0,
+ENV-0261,ENU08,Honduras,Copán,2026-10-24,67.0,Válida con observaciones,0,valor faltante en variable clave
+ENV-0039,ENU02,Colombia,Nariño,2026-10-05,70.0,Válida,0,
+ENV-0202,ENU06,Colombia,Cauca,2026-10-30,56.0,Excluida,1,productor fuera de la muestra de su región
+ENV-0380,ENU13,Perú,Cajamarca,2026-11-19,42.0,Válida,0,
+ENV-0291,ENU10,Guatemala,Huehuetenango,2026-10-19,61.0,Válida,0,
+ENV-0190,ENU05,Colombia,Cauca,2026-10-08,65.0,Válida,0,
+ENV-0252,ENU09,Honduras,Copán,2026-11-06,66.0,Válida,0,
+ENV-0113,ENU03,Colombia,Huila,2026-11-20,42.0,Válida,0,
+ENV-0184,ENU06,Colombia,Cauca,2026-11-10,60.0,Válida,0,
+ENV-0153,ENU04,Colombia,Huila,2026-10-05,66.0,Válida,0,
+ENV-0313,ENU10,Guatemala,Huehuetenango,2026-10-05,14.0,Excluida,1,duración < 30 min
+ENV-0326,ENU11,Guatemala,Huehuetenango,2026-11-05,56.0,Válida,0,
+ENV-0192,ENU05,Colombia,Cauca,2026-10-26,66.0,Válida con observaciones,0,área de café > área de finca
+ENV-0045,ENU01,Colombia,Nariño,2026-10-23,72.0,Válida,0,
+ENV-0276,ENU09,Honduras,Copán,2026-10-12,52.0,Válida,0,
+ENV-0007,ENU01,Colombia,Nariño,2026-11-26,67.0,Válida,0,
+ENV-0251,ENU08,Honduras,Copán,2026-10-16,71.0,Válida,0,
+ENV-0312,ENU10,Guatemala,Huehuetenango,2026-11-14,48.0,Válida con observaciones,0,valor faltante en variable clave
+ENV-0076,ENU07,Colombia,Huila,2026-10-23,33.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0001,ENU02,Colombia,Nariño,2026-11-01,62.0,Válida con observaciones,0,área de café > área de finca
+ENV-0384,ENU13,Perú,Cajamarca,2026-10-10,80.0,Válida,0,
+ENV-0069,ENU01,Colombia,Nariño,2026-10-19,66.0,Válida,0,
+ENV-0168,ENU05,Colombia,Cauca,2026-11-20,68.0,Válida con observaciones,0,valor faltante en variable clave
+ENV-0393,ENU13,Perú,Cajamarca,2026-10-22,62.0,Válida,0,
+ENV-0219,ENU05,Colombia,Cauca,2026-11-23,80.0,Válida,0,
+ENV-0043,ENU02,Colombia,Nariño,2026-10-18,53.0,Válida,0,
+ENV-0367,ENU13,Perú,Cajamarca,2026-10-20,40.0,Válida,0,
+ENV-0346,ENU12,Perú,Cajamarca,2026-11-27,51.0,Válida,0,
+ENV-0073,ENU02,Colombia,Nariño,2026-10-19,64.0,Válida,0,
+ENV-0024,ENU02,Colombia,Nariño,2026-11-02,68.0,Válida,0,
+ENV-0399,ENU13,Perú,Cajamarca,2026-11-05,55.0,Válida,0,
+ENV-0186,ENU06,Colombia,Cauca,2026-10-08,51.0,Válida,0,
+ENV-0349,ENU12,Perú,Cajamarca,2026-11-03,53.0,Válida,0,
+ENV-0104,ENU07,Colombia,Huila,2026-11-23,35.0,Excluida,1,encuestador con patrón sospechoso (backcheck)
+ENV-0212,ENU05,Colombia,Cauca,2026-11-30,62.0,Válida,0,
+ENV-0068,ENU02,Colombia,Nariño,2026-11-04,63.0,Válida con observaciones,0,valor faltante en variable clave
+ENV-0026,ENU02,Colombia,Nariño,2026-11-04,59.0,Válida,0,
+ENV-0197,ENU05,Colombia,Cauca,2026-11-15,60.0,Válida,0,
+ENV-0176,ENU06,Colombia,Cauca,2026-10-01,58.0,Válida,0,

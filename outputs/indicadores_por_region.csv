@@ -1,0 +1,7 @@
+﻿region,pais,encuestas_recibidas,encuestas_validas,pct_validas,pct_usa_fertilizante,pct_usa_pesticidas,area_cafe_prom_ha,rendimiento_mediano_kg_ha,precio_prom_usd_kg,pct_riesgo_trabajo_infantil,arboles_sombra_por_ha_mediana
+Nariño,Colombia,75,66,88.0,76.92,59.09,1.86,1175.0,4.45,18.18,30.0
+Huila,Colombia,80,46,57.5,73.91,45.65,1.92,1369.44,4.28,19.57,37.9
+Cauca,Colombia,65,60,92.31,68.33,40.0,1.79,1011.28,4.34,20.0,37.14
+Copán,Honduras,60,57,95.0,51.79,40.0,1.97,1019.52,4.19,21.05,56.16
+Huehuetenango,Guatemala,61,49,80.33,66.67,53.06,2.33,853.53,4.04,16.33,56.16
+Cajamarca,Perú,62,50,80.65,42.0,53.06,1.79,790.77,3.79,16.0,61.33

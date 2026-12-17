@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+*.duckdb
+*.duckdb.wal
+fase2_datos_reales/data/raw/*
+fase2_datos_reales/data/processed/*
+!fase2_datos_reales/data/raw/.gitkeep
+!fase2_datos_reales/data/processed/.gitkeep
+.env
+
+# copia duplicada en la raíz (la oficial está en parte_a_excel/)
+/control_calidad_encuestas.xlsx

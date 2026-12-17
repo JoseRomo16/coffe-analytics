@@ -1,0 +1,186 @@
+﻿fila_excel,survey_id,tipo_error,detalle
+3,ENV-0296,rechazada_supervisor,estado_supervisor = Rechazada
+6,ENV-0385,region_mal_escrita,'Cajamarka'
+8,ENV-0285,duracion_corta,duró 8 min (< 30)
+9,ENV-0309,coma_decimal,area_finca_ha con coma decimal (texto)
+11,ENV-0337,id_duplicado_conflicto,mismo survey_id con respuestas distintas
+12,ENV-0289,codificacion_si_no,usa_pesticidas = 'Si'
+17,ENV-0091,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+19,ENV-0061,valor_faltante,usa_fertilizante vacío
+20,ENV-0375,duracion_corta,duró 13 min (< 30)
+28,ENV-0156,region_mal_escrita,'Cuaca'
+29,ENV-0090,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+31,ENV-0270,valor_faltante,usa_pesticidas vacío
+32,ENV-0081,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+33,ENV-0121,rechazada_supervisor,estado_supervisor = Rechazada
+34,ENV-0400,fecha_fuera_ventana,fecha 2026-12-24 fuera de 1 oct - 30 nov 2026
+36,ENV-0015,unidad_carga,producción en cargas (1 carga = 125 kg)
+38,ENV-0337,id_duplicado_conflicto,fila original del id en conflicto
+40,ENV-0240,codificacion_si_no,usa_fertilizante = 'SI'
+41,ENV-0281,codificacion_si_no,usa_pesticidas = 'Si'
+43,ENV-0149,codificacion_si_no,usa_pesticidas = 'Si'
+47,ENV-0115,region_mal_escrita,'Huila '
+51,ENV-0057,fecha_fuera_ventana,fecha 2026-09-12 fuera de 1 oct - 30 nov 2026
+54,ENV-0042,fuera_de_muestra,productor P-NAR-8411 no está en la hoja muestra
+57,ENV-0259,codificacion_si_no,usa_fertilizante = '0'
+64,ENV-0119,region_mal_escrita,'huila'
+65,ENV-0182,unidad_carga,producción en cargas (1 carga = 125 kg)
+66,ENV-0374,codificacion_si_no,usa_fertilizante = '0'
+67,ENV-0238,area_cafe_mayor_finca,area_cafe 5.6 > area_finca 1.9
+69,ENV-0133,unidad_carga,producción en cargas (1 carga = 125 kg)
+70,ENV-0382,codificacion_si_no,usa_pesticidas = '0'
+72,ENV-0236,valor_faltante,arboles_sombra vacío
+73,ENV-0217,valor_faltante,arboles_sombra vacío
+75,ENV-0148,coma_decimal,area_finca_ha con coma decimal (texto)
+76,ENV-0174,unidad_arroba,"producción en arrobas (1 @ = 12,5 kg)"
+79,ENV-0139,region_mal_escrita,'Huila '
+81,ENV-0140,area_cafe_mayor_finca,area_cafe 3.0 > area_finca 1.9
+83,ENV-0080,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+85,ENV-0102,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+86,ENV-0082,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+89,ENV-0116,codificacion_si_no,usa_pesticidas = 'Yes'
+92,ENV-0228,region_mal_escrita,'Copan'
+93,ENV-0054,precio_por_carga,"precio registrado por carga, no por kg"
+97,ENV-0208,unidad_carga,producción en cargas (1 carga = 125 kg)
+98,ENV-0099,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+100,ENV-0395,id_duplicado_conflicto,mismo survey_id con respuestas distintas
+104,ENV-0364,coma_decimal,area_finca_ha con coma decimal (texto)
+106,ENV-0085,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+109,ENV-0100,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+113,ENV-0322,coma_decimal,area_finca_ha con coma decimal (texto)
+117,ENV-0087,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+118,ENV-0038,rechazada_supervisor,estado_supervisor = Rechazada
+123,ENV-0311,coma_decimal,area_finca_ha con coma decimal (texto)
+125,ENV-0146,rendimiento_imposible,rendimiento > 4.000 kg/ha (probable cero de más)
+128,ENV-0105,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+131,ENV-0017,gps_fuera_region,lat/lon invertidas
+133,ENV-0089,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+135,ENV-0103,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+136,ENV-0166,duracion_corta,duró 18 min (< 30)
+138,ENV-0134,fecha_fuera_ventana,fecha 2027-01-15 fuera de 1 oct - 30 nov 2026
+139,ENV-0266,hora_fin_antes_inicio,hora_fin < hora_inicio
+143,ENV-0019,unidad_carga,producción en cargas (1 carga = 125 kg)
+144,ENV-0373,rechazada_supervisor,estado_supervisor = Rechazada
+145,ENV-0021,fuera_de_muestra,productor P-NAR-8123 no está en la hoja muestra
+146,ENV-0056,unidad_arroba,"producción en arrobas (1 @ = 12,5 kg)"
+147,ENV-0207,precio_por_carga,"precio registrado por carga, no por kg"
+148,ENV-0345,codificacion_si_no,usa_pesticidas = '0'
+149,ENV-0290,rendimiento_imposible,rendimiento > 4.000 kg/ha (probable cero de más)
+151,ENV-0379,sin_consentimiento,consentimiento = No pero la encuesta tiene datos
+154,ENV-0098,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+155,ENV-0323,fuera_de_muestra,productor P-HUE-9863 no está en la hoja muestra
+156,ENV-0155,gps_fuera_region,"GPS en 0,0"
+157,ENV-0123,coma_decimal,area_finca_ha con coma decimal (texto)
+158,ENV-0114,unidad_arroba,"producción en arrobas (1 @ = 12,5 kg)"
+159,ENV-0320,area_cafe_mayor_finca,area_cafe 4.1 > area_finca 2.0
+162,ENV-0332,sin_consentimiento,consentimiento = No pero la encuesta tiene datos
+163,ENV-0095,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+166,ENV-0246,menores_inconsistente,menores_trabajan_cosecha = Sí con menores_en_hogar = 0
+168,ENV-0092,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+169,ENV-0388,coma_decimal,area_finca_ha con coma decimal (texto)
+172,ENV-0188,gps_fuera_region,punto fuera de la región (Bogotá)
+174,ENV-0333,codificacion_si_no,usa_pesticidas = 'no'
+175,ENV-0025,codificacion_si_no,usa_pesticidas = '1'
+178,ENV-0127,area_cafe_mayor_finca,area_cafe 2.5 > area_finca 1.2
+180,ENV-0079,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+184,ENV-0213,precio_por_carga,"precio registrado por carga, no por kg"
+185,ENV-0302,region_mal_escrita,'Huehuetenango '
+188,ENV-0062,rechazada_supervisor,estado_supervisor = Rechazada
+190,ENV-0094,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+192,ENV-0294,gps_fuera_region,punto fuera de la región (Bogotá)
+194,ENV-0037,codificacion_si_no,usa_fertilizante = 'NO'
+196,ENV-0161,sin_consentimiento,consentimiento = No pero la encuesta tiene datos
+199,ENV-0145,duracion_corta,duró 9 min (< 30)
+201,ENV-0284,fuera_de_muestra,productor P-HUE-4439 no está en la hoja muestra
+207,ENV-0241,area_cafe_mayor_finca,area_cafe 4.7 > area_finca 1.6
+210,ENV-0177,region_mal_escrita,'Cuaca'
+211,ENV-0129,hora_fin_antes_inicio,hora_fin < hora_inicio
+212,ENV-0144,coma_decimal,area_finca_ha con coma decimal (texto)
+216,ENV-0307,duracion_corta,duró 23 min (< 30)
+218,ENV-0173,unidad_carga,producción en cargas (1 carga = 125 kg)
+223,ENV-0298,codificacion_si_no,usa_pesticidas = 'NO'
+227,ENV-0065,fuera_de_muestra,productor P-NAR-9283 no está en la hoja muestra
+228,ENV-0083,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+233,ENV-0049,area_cafe_mayor_finca,area_cafe 6.1 > area_finca 2.5
+234,ENV-0209,region_mal_escrita,'Cuaca'
+236,ENV-0032,codificacion_si_no,usa_pesticidas = 'si'
+237,ENV-0002,coma_decimal,area_finca_ha con coma decimal (texto)
+241,ENV-0372,valor_faltante,usa_pesticidas vacío
+242,ENV-0010,valor_faltante,precio_local_por_kg vacío
+243,ENV-0147,duplicado_exacto,copia exacta de la fila 229 (se conserva la primera)
+245,ENV-0269,fuera_de_muestra,productor P-COP-6714 no está en la hoja muestra
+247,ENV-0096,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+249,ENV-0097,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+250,ENV-0395,id_duplicado_conflicto,fila original del id en conflicto
+251,ENV-0282,region_mal_escrita,'Huehuetenango '
+253,ENV-0381,rechazada_supervisor,estado_supervisor = Rechazada
+257,ENV-0046,unidad_arroba,"producción en arrobas (1 @ = 12,5 kg)"
+258,ENV-0162,region_mal_escrita,'Cuaca'
+261,ENV-0078,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+263,ENV-0064,rechazada_supervisor,estado_supervisor = Rechazada
+265,ENV-0187,edad_imposible,edad 7
+267,ENV-0200,rechazada_supervisor,estado_supervisor = Rechazada
+268,ENV-0368,id_duplicado_conflicto,fila original del id en conflicto
+273,ENV-0086,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+276,ENV-0327,valor_faltante,usa_fertilizante vacío
+277,ENV-0077,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+280,ENV-0088,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+281,ENV-0368,id_duplicado_conflicto,mismo survey_id con respuestas distintas
+282,ENV-0183,gps_fuera_region,lat/lon invertidas
+284,ENV-0050,produccion_negativa,produccion < 0
+294,ENV-0191,menores_inconsistente,menores_trabajan_cosecha = Sí con menores_en_hogar = 0
+295,ENV-0360,rechazada_supervisor,estado_supervisor = Rechazada
+296,ENV-0283,codificacion_si_no,usa_pesticidas = 'NO'
+297,ENV-0030,edad_imposible,edad 205
+298,ENV-0170,duplicado_exacto,copia exacta de la fila 140 (se conserva la primera)
+300,ENV-0101,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+301,ENV-0198,coma_decimal,area_finca_ha con coma decimal (texto)
+302,ENV-0210,gps_fuera_region,"GPS en 0,0"
+303,ENV-0136,menores_inconsistente,menores_trabajan_cosecha = Sí con menores_en_hogar = 0
+305,ENV-0257,duplicado_exacto,copia exacta de la fila 231 (se conserva la primera)
+306,ENV-0199,fuera_de_muestra,productor P-CAU-4997 no está en la hoja muestra
+307,ENV-0167,coma_decimal,area_finca_ha con coma decimal (texto)
+308,ENV-0314,duracion_corta,duró 14 min (< 30)
+309,ENV-0137,edad_imposible,edad 132
+311,ENV-0132,region_mal_escrita,'Huila '
+314,ENV-0044,sin_consentimiento,consentimiento = No pero la encuesta tiene datos
+315,ENV-0055,codificacion_si_no,usa_pesticidas = 'no'
+317,ENV-0300,region_mal_escrita,'Huehuetenango '
+318,ENV-0370,codificacion_si_no,usa_pesticidas = 'Si'
+322,ENV-0310,region_mal_escrita,'Huehuetenango '
+325,ENV-0143,valor_faltante,precio_local_por_kg vacío
+326,ENV-0111,valor_faltante,area_finca_ha vacío
+327,ENV-0324,codificacion_si_no,usa_pesticidas = 'si'
+330,ENV-0013,coma_decimal,area_finca_ha con coma decimal (texto)
+331,ENV-0273,valor_faltante,usa_fertilizante vacío
+334,ENV-0348,duracion_corta,duró 15 min (< 30)
+336,ENV-0022,gps_fuera_region,signo de latitud invertido
+337,ENV-0084,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+338,ENV-0131,codificacion_si_no,usa_fertilizante = '1'
+341,ENV-0369,duplicado_exacto,copia exacta de la fila 129 (se conserva la primera)
+342,ENV-0287,codificacion_si_no,usa_pesticidas = 'si'
+345,ENV-0390,region_mal_escrita,'Cajamarka'
+349,ENV-0297,duplicado_exacto,copia exacta de la fila 122 (se conserva la primera)
+352,ENV-0248,menores_inconsistente,menores_trabajan_cosecha = Sí con menores_en_hogar = 0
+355,ENV-0318,rechazada_supervisor,estado_supervisor = Rechazada
+357,ENV-0234,produccion_negativa,produccion < 0
+358,ENV-0011,region_mal_escrita,'Narino'
+360,ENV-0072,duracion_corta,duró 20 min (< 30)
+361,ENV-0253,produccion_negativa,produccion < 0
+362,ENV-0093,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+363,ENV-0350,duracion_corta,duró 14 min (< 30)
+365,ENV-0258,rechazada_supervisor,estado_supervisor = Rechazada
+366,ENV-0340,rechazada_supervisor,estado_supervisor = Rechazada
+367,ENV-0398,rendimiento_imposible,rendimiento > 4.000 kg/ha (probable cero de más)
+371,ENV-0261,valor_faltante,usa_pesticidas vacío
+373,ENV-0202,fuera_de_muestra,productor P-CAU-3555 no está en la hoja muestra
+378,ENV-0113,precio_por_carga,"precio registrado por carga, no por kg"
+381,ENV-0313,duracion_corta,duró 14 min (< 30)
+383,ENV-0192,area_cafe_mayor_finca,area_cafe 3.0 > area_finca 2.0
+388,ENV-0312,valor_faltante,precio_local_por_kg vacío
+389,ENV-0076,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+390,ENV-0001,area_cafe_mayor_finca,area_cafe 8.0 > area_finca 5.4
+393,ENV-0168,valor_faltante,area_finca_ha vacío
+404,ENV-0104,encuestador_sospechoso,"ENU07: respuestas casi idénticas, duración 32-35 min, mismo punto GPS"
+406,ENV-0068,valor_faltante,area_finca_ha vacío
+407,ENV-0026,unidad_arroba,"producción en arrobas (1 @ = 12,5 kg)"

@@ -1,0 +1,22 @@
+﻿regla,nivel,filas,por_que_importa,que_se_hizo
+duplicado exacto,EXCLUIR,5,Contaría dos veces el mismo hogar,Excluir la copia y conservar la primera
+survey_id repetido con respuestas distintas,EXCLUIR,6,No se sabe cuál versión es la correcta,Excluir ambas y pedir aclaración a campo
+sin consentimiento,EXCLUIR,4,Requisito ético y legal,Excluir
+rechazada por supervisor,EXCLUIR,12,Ya fue revisada y no pasó,Excluir
+productor fuera de la muestra de su región,EXCLUIR,8,Error de aleatorización: rompe la representatividad,Excluir
+fecha fuera del operativo,EXCLUIR,3,Fecha mal digitada o encuesta de otro operativo,Excluir
+hora de fin antes del inicio,EXCLUIR,2,Tiempos no confiables,Excluir
+duración < 30 min,EXCLUIR,10,Una entrevista de ~1 hora no se completa bien en ese tiempo,Excluir
+encuestador con patrón sospechoso (backcheck),EXCLUIR,30,Posible encuesta inventada o hecha sin visitar la finca,Excluir hasta hacer backcheck
+área de café > área de finca,INVALIDO,8,Valor imposible,Anular área de café y rendimiento
+producción negativa,INVALIDO,3,Valor imposible,Anular producción y rendimiento
+rendimiento > 4.000 kg/ha,INVALIDO,3,No es creíble para un pequeño productor (probable cero de más),Anular producción y rendimiento
+edad fuera de 15-100,INVALIDO,3,Error de digitación,Anular la edad
+GPS fuera de la caja de la región,REVISAR,7,Puede ser error del aparato o de digitación,Mantener y pedir verificación
+menores en cosecha pero 0 menores en hogar,REVISAR,4,Inconsistencia interna,Mantener y revisar con el encuestador
+valor faltante en variable clave,REVISAR,14,Reduce el denominador del indicador,Mantener; el indicador usa los datos disponibles
+región estandarizada,CORREGIDO,16,"Si no, la región se parte en varias",Corregir
+Sí/No recodificado,CORREGIDO,20,Para poder promediar como 1/0,Corregir a 1/   0
+coma decimal convertida,CORREGIDO,12,El número estaba guardado como texto,Convertir a número
+producción convertida a kg,CORREGIDO,11,Cargas y arrobas no son comparables con kg,"Multiplicar por 125 o 12,5"
+precio por carga pasado a kg,CORREGIDO,4,Precio en COP > 200.000 por kg es precio de una carga,Dividir por 125
